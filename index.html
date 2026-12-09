@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Natal - Ikatan Keluarga Besar Kanibararuko</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cinzel Decorative, Playfair Display, Great Vibes, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        maroon: {
+                            950: '#240202',
+                            900: '#3D0404',
+                            800: '#59080E',
+                            700: '#750D16',
+                        },
+                        gold: {
+                            100: '#FBF5D9',
+                            200: '#F3E5AB',
+                            300: '#E6C86E',
+                            400: '#D4AF37',
+                            500: '#B8860B',
+                            600: '#8A6205',
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['"Cinzel Decorative"', 'serif'],
+                        playfair: ['"Playfair Display"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar Belakang Tekstur Velvet Maroon & Partikel */
+        body {
+            background-color: #240202;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(117, 13, 22, 0.45) 0%, rgba(36, 2, 2, 0.95) 75%),
+                repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.02) 0px, rgba(212, 175, 55, 0.02) 2px, transparent 2px, transparent 8px);
+            color: #FBF5D9;
+            overflow-x: hidden;
+        }
+
+        /* Efek Teks Emas Metalik */
+        .text-gold-foil {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 35%, #FFF2B2 50%, #B8860B 75%, #F3E5AB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shineGold 5s linear infinite;
+        }
+
+        @keyframes shineGold {
+            to { background-position: 200% center; }
+        }
+
+        /* Efek Tombol Emas Mewah */
+        .btn-gold {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B8860B 100%);
+            color: #240202;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+            filter: brightness(1.06);
+        }
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+
+        /* Bingkai Kartu Kaca Maroon */
+        .luxury-card {
+            background: linear-gradient(160deg, rgba(61, 4, 4, 0.82) 0%, rgba(36, 2, 2, 0.92) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(212, 175, 55, 0.06);
+        }
+
+        /* =========================================================
+           ANIMASI AMPLOP 3D INTERAKTIF
+           ========================================================= */
+        .envelope-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: radial-gradient(circle at center, #59080E 0%, #240202 85%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.9s ease, visibility 0.9s ease;
+        }
+
+        .envelope-overlay.opened {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: min(90vw, 400px);
+            height: min(62vw, 270px);
+            perspective: 1200px;
+            margin-bottom: 1.5rem;
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #6B0F1A, #3D0404);
+            border-radius: 12px;
+            border: 2px solid #D4AF37;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75), 0 0 30px rgba(212, 175, 55, 0.2);
+            overflow: visible;
+        }
+
+        /* Kartu Undangan di Dalam Amplop */
+        .envelope-letter {
+            position: absolute;
+            left: 5%;
+            right: 5%;
+            bottom: 8%;
+            height: 84%;
+            background: linear-gradient(to bottom, #FFFDF5, #F7EED3);
+            color: #3D0404;
+            border-radius: 8px;
+            border: 1px solid #D4AF37;
+            padding: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .envelope-wrapper.is-open .envelope-letter {
+            transform: translateY(-55%);
+        }
+
+        /* Lipatan Amplop Bawah & Samping */
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .envelope-pocket::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #59080E 48%, #47050A 52%);
+            clip-path: polygon(0 0, 52% 55%, 0 100%);
+            border-right: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        .envelope-pocket::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, #59080E 48%, #47050A 52%);
+            clip-path: polygon(100% 0, 48% 55%, 100% 100%);
+        }
+
+        .envelope-bottom {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+            background: linear-gradient(to top, #4A0404 0%, #6B0F1A 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            border-radius: 0 0 10px 10px;
+        }
+
+        /* Garis Emas Lipatan Bawah */
+        .envelope-bottom-trim {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+            background: #D4AF37;
+            clip-path: polygon(0 100%, 50% 47%, 100% 100%, 98.5% 100%, 50% 48.8%, 1.5% 100%);
+        }
+
+        /* Tutup Atas Amplop (Flap) */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to bottom, #750D16 0%, #4A0404 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 95%);
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
+            z-index: 5;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .envelope-flap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #D4AF37;
+            clip-path: polygon(0 0, 2% 0, 50% 92%, 98% 0, 100% 0, 50% 95%);
+        }
+
+        .envelope-wrapper.is-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Segel Lilin Emas (Wax Seal) */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #FFF2B2 0%, #D4AF37 45%, #8A6205 90%, #5C3F02 100%);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.65), inset 0 2px 4px rgba(255,255,255,0.8), inset 0 -3px 6px rgba(92, 63, 2, 0.9);
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 3px double rgba(61, 4, 4, 0.45);
+        }
+
+        .wax-seal:hover {
+            transform: translate(-50%, -50%) scale(1.08);
+            box-shadow: 0 8px 22px rgba(212, 175, 55, 0.6), inset 0 2px 5px rgba(255,255,255,0.9);
+        }
+
+        .envelope-wrapper.is-open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+            pointer-events: none;
+        }
+
+        /* Animasi Piringan Musik Berputar */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-music {
+            animation: spinSlow 8s linear infinite;
+        }
+        .spin-paused {
+            animation-play-state: paused;
+        }
+
+        /* Animasi Reveal saat Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #240202; }
+        ::-webkit-scrollbar-thumb { background: #8A6205; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-400 selection:text-maroon-950">
+
+    <!-- Canvas Salju Emas Halus di Latar Belakang -->
+    <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+    <!-- =========================================================
+         1. OVERLAY SAMPUL AMPLOP 3D INTERAKTIF
+         ========================================================= -->
+    <div id="envelopeOverlay" class="envelope-overlay px-4">
+        <!-- Ornamen Bintang Atas -->
+        <div class="text-center mb-6 z-20">
+            <p class="font-script text-3xl sm:text-4xl text-gold-300 mb-1">Undangan Perayaan Natal</p>
+            <h2 class="font-cinzel text-lg sm:text-xl font-bold tracking-widest text-gold-foil uppercase">
+                Ikatan Keluarga Besar Kanibararuko
+            </h2>
+        </div>
+
+        <!-- Amplop 3D -->
+        <div id="envelopeWrapper" class="envelope-wrapper z-20">
+            <div class="envelope-body">
+                <!-- Kartu Kecil di Dalam Amplop -->
+                <div class="envelope-letter">
+                    <i class="fa-solid fa-star text-gold-500 text-lg mb-1"></i>
+                    <p class="font-script text-2xl text-maroon-800">Selamat Natal</p>
+                    <p class="font-cinzel text-xs font-bold tracking-wider text-maroon-900 mt-1">
+                        IKATAN KELUARGA BESAR<br>KANIBARARUKO
+                    </p>
+                    <p class="text-[11px] text-maroon-700 mt-2 italic">Membuka lembaran sukacita...</p>
+                </div>
+
+                <!-- Lipatan Amplop -->
+                <div class="envelope-pocket"></div>
+                <div class="envelope-bottom"></div>
+                <div class="envelope-bottom-trim"></div>
+                <div class="envelope-flap"></div>
+
+                <!-- Segel Lilin Emas (Wax Seal) -->
+                <button id="waxSealBtn" aria-label="Buka Segel Amplop" class="wax-seal group" onclick="openInvitation()">
+                    <div class="text-center">
+                        <span class="font-cinzel font-black text-2xl text-maroon-900 block leading-none">K</span>
+                        <i class="fa-solid fa-star text-[8px] text-maroon-900 block mt-0.5"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Kepada Yth (Dinamis dari URL ?to=Nama+Tamu) -->
+        <div class="text-center z-20 max-w-md w-full bg-maroon-950/75 border border-gold-400/40 rounded-2xl p-5 backdrop-blur-md shadow-2xl">
+            <p class="text-xs uppercase tracking-[0.2em] text-gold-300/80 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <h3 id="guestNameDisplay" class="font-playfair text-xl sm:text-2xl font-bold text-gold-100 mb-4 break-words">
+                Bapak/Ibu/Saudara/i Terkasih
+            </h3>
+            <button id="openBtn" onclick="openInvitation()" class="btn-gold w-full sm:w-auto px-8 py-3.5 rounded-full font-semibold text-sm tracking-wider uppercase flex items-center justify-center gap-2.5 mx-auto cursor-pointer">
+                <i class="fa-solid fa-envelope-open-text"></i>
+                <span>Buka Undangan</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         TOMBOL KONTROL MUSIK MENGAMBANG (FLOATING)
+         ========================================================= -->
+    <button id="musicToggleBtn" onclick="toggleMusic()" title="Putar / Hentikan Musik Natal"
+        class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full btn-gold flex items-center justify-center shadow-2xl border-2 border-maroon-900 opacity-0 pointer-events-none transition-opacity duration-500">
+        <i id="musicIcon" class="fa-solid fa-compact-disc text-xl spin-music"></i>
+    </button>
+
+    <!-- =========================================================
+         2. KONTEN UTAMA UNDANGAN NATAL
+         ========================================================= -->
+    <main id="mainContent" class="relative z-20 max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-12 sm:space-y-16">
+
+        <!-- HERO SECTION -->
+        <section class="luxury-card rounded-3xl p-6 sm:p-12 text-center relative overflow-hidden reveal">
+            <!-- Ornamen Sudut Emas SVG -->
+            <svg class="w-16 h-16 text-gold-400/50 absolute top-3 left-3 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <path d="M5 95 V25 Q5 5 25 5 H95" stroke="currentColor" stroke-width="3"/>
+                <circle cx="20" cy="20" r="4" fill="currentColor"/>
+            </svg>
+            <svg class="w-16 h-16 text-gold-400/50 absolute top-3 right-3 rotate-90 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <path d="M5 95 V25 Q5 5 25 5 H95" stroke="currentColor" stroke-width="3"/>
+                <circle cx="20" cy="20" r="4" fill="currentColor"/>
+            </svg>
+            <svg class="w-16 h-16 text-gold-400/50 absolute bottom-3 left-3 -rotate-90 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <path d="M5 95 V25 Q5 5 25 5 H95" stroke="currentColor" stroke-width="3"/>
+                <circle cx="20" cy="20" r="4" fill="currentColor"/>
+            </svg>
+            <svg class="w-16 h-16 text-gold-400/50 absolute bottom-3 right-3 rotate-180 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <path d="M5 95 V25 Q5 5 25 5 H95" stroke="currentColor" stroke-width="3"/>
+                <circle cx="20" cy="20" r="4" fill="currentColor"/>
+            </svg>
+
+            <!-- Ikon Bintang Natal -->
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-maroon-950/80 border border-gold-400/50 text-gold-300 mb-4 shadow-lg">
+                <i class="fa-solid fa-star text-2xl animate-pulse"></i>
+            </div>
+
+            <p class="font-script text-3xl sm:text-5xl text-gold-300 mb-2">Selamat Hari Natal & Tahun Baru</p>
+            <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-gold-200/80 mb-6">
+                Perayaan Natal Bersama
+            </p>
+
+            <h1 class="font-cinzel text-2xl sm:text-4xl md:text-5xl font-black tracking-wide text-gold-foil leading-tight mb-6">
+                IKATAN KELUARGA BESAR<br>“KANIBARARUKO”
+            </h1>
+
+            <!-- Garis Pemisah Elegan -->
+            <div class="flex items-center justify-center gap-3 my-6">
+                <span class="h-px w-16 sm:w-24 bg-gradient-to-r from-transparent to-gold-400"></span>
+                <i class="fa-solid fa-holly-berry text-gold-400 text-sm"></i>
+                <span class="h-px w-16 sm:w-24 bg-gradient-to-l from-transparent to-gold-400"></span>
+            </div>
+
+            <!-- Ayat Alkitab -->
+            <blockquote class="max-w-xl mx-auto bg-maroon-950/60 border border-gold-400/25 rounded-2xl p-5 sm:p-6 mb-8">
+                <p class="font-playfair italic text-base sm:text-lg text-gold-100 leading-relaxed mb-2">
+                    “Kemuliaan bagi Allah di tempat yang mahatinggi dan damai sejahtera di bumi di antara manusia yang berkenan kepada-Nya.”
+                </p>
+                <footer class="text-xs sm:text-sm font-semibold tracking-widest uppercase text-gold-400">
+                    — Lukas 2 : 14 —
+                </footer>
+            </blockquote>
+
+            <!-- Hitung Mundur (Countdown Timer) -->
+            <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-gold-300 mb-3">Menuju Hari Sukacita</p>
+                <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+                    <div class="bg-maroon-950/90 border border-gold-400/40 rounded-2xl py-3 px-2 shadow-inner">
+                        <span id="cd-days" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-300 block">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-gold-100/70">Hari</span>
+                    </div>
+                    <div class="bg-maroon-950/90 border border-gold-400/40 rounded-2xl py-3 px-2 shadow-inner">
+                        <span id="cd-hours" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-300 block">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-gold-100/70">Jam</span>
+                    </div>
+                    <div class="bg-maroon-950/90 border border-gold-400/40 rounded-2xl py-3 px-2 shadow-inner">
+                        <span id="cd-minutes" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-300 block">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-gold-100/70">Menit</span>
+                    </div>
+                    <div class="bg-maroon-950/90 border border-gold-400/40 rounded-2xl py-3 px-2 shadow-inner">
+                        <span id="cd-seconds" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-300 block">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-gold-100/70">Detik</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KATA SAMBUTAN / PEMBUKA -->
+        <section class="luxury-card rounded-3xl p-6 sm:p-10 text-center reveal">
+            <h2 class="font-script text-3xl sm:text-4xl text-gold-300 mb-3">Shalom & Salam Kasih dalam Kristus</h2>
+            <p class="text-sm sm:text-base text-gold-100/90 leading-relaxed max-w-2xl mx-auto">
+                Dengan penuh rasa syukur dan sukacita atas kelahiran Juruselamat kita Yesus Kristus, kami mengundang Bapak/Ibu/Saudara/i sekalian untuk hadir dan bersukacita bersama dalam 
+                <strong class="text-gold-300 font-semibold">Perayaan Natal Ikatan Keluarga Besar “Kanibararuko”</strong>.
+                Kehadiran dan doa restu Bapak/Ibu/Saudara/i merupakan sukacita dan berkat yang melengkapi persekutuan keluarga besar kita.
+            </p>
+        </section>
+
+        <!-- DETAIL WAKTU & LOKASI + GOOGLE MAPS -->
+        <section class="luxury-card rounded-3xl p-6 sm:p-10 reveal">
+            <div class="text-center mb-8">
+                <p class="font-script text-3xl sm:text-4xl text-gold-300">Waktu & Tempat</p>
+                <h2 class="font-cinzel text-xl sm:text-2xl font-bold text-gold-foil tracking-wider uppercase mt-1">
+                    Pelaksanaan Perayaan Natal
+                </h2>
+            </div>
+
+            <!-- Grid Waktu & Tempat -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-8">
+                <!-- Kartu Waktu -->
+                <div class="bg-maroon-950/75 border border-gold-400/35 rounded-2xl p-6 text-center flex flex-col items-center justify-center">
+                    <div class="w-12 h-12 rounded-full bg-gold-400/15 border border-gold-400/50 flex items-center justify-center text-gold-300 mb-3">
+                        <i class="fa-regular fa-calendar-check text-xl"></i>
+                    </div>
+                    <h3 class="font-cinzel text-base font-bold text-gold-300 uppercase tracking-wider mb-2">Hari & Waktu</h3>
+                    <p id="eventDateText" class="font-playfair text-lg font-semibold text-gold-100">Jumat, 25 Desember 2026</p>
+                    <p id="eventTimeText" class="text-sm text-gold-200/80 mt-1">Pukul 17.00 WIT – Selesai</p>
+                    <button onclick="addToGoogleCalendar()" class="mt-4 text-xs font-semibold text-gold-300 hover:text-gold-100 underline underline-offset-4 flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-calendar-plus"></i> Simpan ke Google Kalender
+                    </button>
+                </div>
+
+                <!-- Kartu Lokasi -->
+                <div class="bg-maroon-950/75 border border-gold-400/35 rounded-2xl p-6 text-center flex flex-col items-center justify-center">
+                    <div class="w-12 h-12 rounded-full bg-gold-400/15 border border-gold-400/50 flex items-center justify-center text-gold-300 mb-3">
+                        <i class="fa-solid fa-location-dot text-xl"></i>
+                    </div>
+                    <h3 class="font-cinzel text-base font-bold text-gold-300 uppercase tracking-wider mb-2">Lokasi Acara</h3>
+                    <p id="eventVenueName" class="font-playfair text-lg font-semibold text-gold-100">Aula Serbaguna / Kediaman Keluarga</p>
+                    <p id="eventVenueAddress" class="text-sm text-gold-200/80 mt-1">Jayapura, Papua (Lihat Peta di Bawah)</p>
+                </div>
+            </div>
+
+            <!-- Peta Google Maps Interaktif -->
+            <div class="space-y-4">
+                <div class="rounded-2xl overflow-hidden border-2 border-gold-400/50 shadow-xl bg-maroon-950">
+                    <iframe 
+                        id="googleMapsIframe"
+                        class="w-full h-64 sm:h-80 border-0"
+                        loading="lazy" 
+                        allowfullscreen 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Peta Lokasi Perayaan Natal">
+                    </iframe>
+                </div>
+
+                <!-- Tombol Petunjuk Arah Google Maps -->
+                <div class="text-center pt-2">
+                    <a id="googleMapsDirectBtn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="btn-gold inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide uppercase">
+                        <i class="fa-solid fa-diamond-turn-right text-base"></i>
+                        <span>Buka Petunjuk Arah di Google Maps</span>
+                    </a>
+                    <p class="text-xs text-gold-200/70 mt-2">
+                        Klik tombol di atas untuk langsung membuka navigasi GPS menuju lokasi acara.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUSUNAN ACARA (RUNDOWN) -->
+        <section class="luxury-card rounded-3xl p-6 sm:p-10 reveal">
+            <div class="text-center mb-8">
+                <p class="font-script text-3xl sm:text-4xl text-gold-300">Rangkaian Acara</p>
+                <h2 class="font-cinzel text-xl sm:text-2xl font-bold text-gold-foil tracking-wider uppercase mt-1">
+                    Susunan Perayaan Natal
+                </h2>
+            </div>
+
+            <div class="max-w-xl mx-auto relative border-l-2 border-gold-400/40 ml-4 sm:ml-auto space-y-6 pl-6">
+                <!-- Item 1 -->
+                <div class="relative">
+                    <span class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-gold-400 border-4 border-maroon-950"></span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">17.00 WIT</span>
+                    <h3 class="font-playfair text-lg font-bold text-gold-100">Registrasi & Penyambutan Keluarga</h3>
+                    <p class="text-sm text-gold-200/80">Penerimaan tamu dan seluruh anggota Ikatan Keluarga Besar Kanibararuko.</p>
+                </div>
+                <!-- Item 2 -->
+                <div class="relative">
+                    <span class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-gold-400 border-4 border-maroon-950"></span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">17.30 WIT</span>
+                    <h3 class="font-playfair text-lg font-bold text-gold-100">Ibadah Syukur Natal</h3>
+                    <p class="text-sm text-gold-200/80">Pujian penyembahan, penyalaan lilin Natal, dan pemberitaan Firman Tuhan.</p>
+                </div>
+                <!-- Item 3 -->
+                <div class="relative">
+                    <span class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-gold-400 border-4 border-maroon-950"></span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">19.00 WIT</span>
+                    <h3 class="font-playfair text-lg font-bold text-gold-100">Sambutan & Kesan Pesan Keluarga</h3>
+                    <p class="text-sm text-gold-200/80">Sambutan Ketua Panitia dan Sesepuh Ikatan Keluarga Besar Kanibararuko.</p>
+                </div>
+                <!-- Item 4 -->
+                <div class="relative">
+                    <span class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-gold-400 border-4 border-maroon-950"></span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">19.30 WIT – Selesai</span>
+                    <h3 class="font-playfair text-lg font-bold text-gold-100">Jamuan Kasih & Ramah Tamah</h3>
+                    <p class="text-sm text-gold-200/80">Santap malam bersama, puji-pujian keluarga, tukar kado, dan foto bersama.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP & BUKU TAMU UCAPAN NATAL -->
+        <section class="luxury-card rounded-3xl p-6 sm:p-10 reveal">
+            <div class="text-center mb-8">
+                <p class="font-script text-3xl sm:text-4xl text-gold-300">Konfirmasi Kehadiran & Doa</p>
+                <h2 class="font-cinzel text-xl sm:text-2xl font-bold text-gold-foil tracking-wider uppercase mt-1">
+                    RSVP & Ucapan Natal
+                </h2>
+                <p class="text-xs sm:text-sm text-gold-200/80 mt-2">
+                    Mohon konfirmasi kehadiran Anda serta kirimkan doa & ucapan sukacita Natal bagi keluarga besar.
+                </p>
+            </div>
+
+            <!-- Notifikasi Status Pengiriman (Pengganti alert) -->
+            <div id="rsvpAlert" class="hidden mb-6 p-4 rounded-2xl bg-gold-400/20 border border-gold-400 text-gold-100 text-sm text-center"></div>
+
+            <!-- Form RSVP -->
+            <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="space-y-4 max-w-xl mx-auto">
+                <div>
+                    <label for="rsvpName" class="block text-xs uppercase tracking-wider text-gold-300 mb-1.5">Nama Lengkap / Keluarga *</label>
+                    <input type="text" id="rsvpName" required placeholder="Contoh: Kel. Bpk. Yohanes Kanibararuko"
+                        class="w-full px-4 py-3 rounded-xl bg-maroon-950/90 border border-gold-400/40 text-gold-100 placeholder-gold-200/40 focus:outline-none focus:border-gold-300">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="rsvpStatus" class="block text-xs uppercase tracking-wider text-gold-300 mb-1.5">Konfirmasi Kehadiran *</label>
+                        <select id="rsvpStatus" required
+                            class="w-full px-4 py-3 rounded-xl bg-maroon-950/90 border border-gold-400/40 text-gold-100 focus:outline-none focus:border-gold-300">
+                            <option value="Hadir">Ya, Saya/Kami Akan Hadir</option>
+                            <option value="Berhalangan">Maaf, Berhalangan Hadir</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="rsvpGuests" class="block text-xs uppercase tracking-wider text-gold-300 mb-1.5">Jumlah Anggota Hadir</label>
+                        <select id="rsvpGuests"
+                            class="w-full px-4 py-3 rounded-xl bg-maroon-950/90 border border-gold-400/40 text-gold-100 focus:outline-none focus:border-gold-300">
+                            <option value="1 Orang">1 Orang</option>
+                            <option value="2 Orang">2 Orang</option>
+                            <option value="3 Orang">3 Orang</option>
+                            <option value="4 Orang">4 Orang</option>
+                            <option value="5+ Orang (Sekeluarga)">5+ Orang (Sekeluarga)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="rsvpMessage" class="block text-xs uppercase tracking-wider text-gold-300 mb-1.5">Ucapan & Doa Natal *</label>
+                    <textarea id="rsvpMessage" rows="3" required placeholder="Tuliskan ucapan Selamat Natal dan doa bagi Ikatan Keluarga Besar Kanibararuko..."
+                        class="w-full px-4 py-3 rounded-xl bg-maroon-950/90 border border-gold-400/40 text-gold-100 placeholder-gold-200/40 focus:outline-none focus:border-gold-300"></textarea>
+                </div>
+
+                <!-- Tombol Aksi Kirim -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button type="submit" id="submitDirectBtn" class="btn-gold py-3.5 px-5 rounded-xl font-semibold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Kirim Ucapan</span>
+                    </button>
+                    <button type="button" onclick="sendViaWhatsApp()" class="py-3.5 px-5 rounded-xl font-semibold text-xs sm:text-sm uppercase tracking-wider border border-gold-400/60 bg-maroon-950/80 text-gold-200 hover:bg-gold-400/15 transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-lg text-green-400"></i>
+                        <span>Kirim via WhatsApp</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Daftar Ucapan Keluarga (Live Guestbook) -->
+            <div class="mt-10 pt-8 border-t border-gold-400/25 max-w-xl mx-auto">
+                <h3 class="font-cinzel text-sm font-bold text-gold-300 uppercase tracking-widest mb-4 flex items-center justify-between">
+                    <span>Buku Tamu & Ucapan Keluarga</span>
+                    <span id="wishesCount" class="text-xs font-sans font-normal bg-gold-400/20 px-2.5 py-0.5 rounded-full text-gold-200">3 Ucapan</span>
+                </h3>
+                <div id="wishesList" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                    <!-- Ucapan akan dirender otomatis oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER PENUTUP -->
+        <footer class="text-center pb-8 pt-2 reveal">
+            <p class="font-script text-3xl text-gold-300 mb-2">Tuhan Yesus Memberkati</p>
+            <p class="font-cinzel text-xs sm:text-sm font-bold tracking-widest text-gold-400 uppercase">
+                Panitia Natal Ikatan Keluarga Besar Kanibararuko
+            </p>
+            <p class="text-[11px] text-gold-200/50 mt-4">
+                © 2026 Ikatan Keluarga Besar Kanibararuko • Undangan Digital
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- =========================================================
+         JAVASCRIPT: KONFIGURASI, MUSIK NATAL, PETA & INTERAKSI
+         ========================================================= -->
+    <script>
+        /**
+         * =========================================================
+         * PENGATURAN UTAMA UNDANGAN (SILAKAN EDIT SESUAI KEBUTUHAN)
+         * =========================================================
+         */
+        const EVENT_CONFIG = {
+            title: "Perayaan Natal Ikatan Keluarga Besar Kanibararuko",
+            // Format Tanggal ISO untuk Hitung Mundur (YYYY-MM-DDTHH:mm:ss+09:00 untuk WIT)
+            dateISO: "2026-12-12T17:00:00+09:00",
+            dateDisplay: "Sabtu, 12 Desember 2026",
+            timeDisplay: "Pukul 18.00 WIT – Selesai",
+            
+            // Detail Lokasi & Google Maps
+            venueName: "Kediaman Keluarga Maniagasi",
+            venueAddress: "Jl Enggros Kamkey Abepura, Kota Jayapura, Papua",
+            // Ganti URL di bawah ini dengan link 'Sematkan Peta (Embed a map)' dari Google Maps lokasi acara
+            googleMapsEmbedUrl: "https://maps.google.com/maps?q=-2.6187481,140.6747836&hl=id&z=18&output=embed",
+            // Ganti dengan link berbagi Google Maps lokasi asli (contoh: https://maps.app.goo.gl/xxxxx)
+            googleMapsDirectLink: "https://www.google.com/maps/search/?api=1&query=-2.6187481,140.6747836",
+
+            // Nomor WhatsApp Panitia untuk Konfirmasi RSVP (Gunakan kode negara 62 tanpa tanda +)
+            whatsappNumber: "6282248388413",
+
+            // Opsional: URL Web App Google Apps Script jika ingin data RSVP masuk otomatis ke Google Sheets
+            googleScriptUrl: "",
+
+            // Opsional: Link file MP3 lagu Natal (Jika dikosongkan "", sistem otomatis memainkan melodi music-box "Silent Night")
+            customAudioMp3Url: ""
+        };
+
+        /**
+         * =========================================================
+         * INISIALISASI DATA HALAMAN & PARAMETER URL (?to=Nama+Tamu)
+         * =========================================================
+         */
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Terapkan konfigurasi ke tampilan HTML
+            document.getElementById("eventDateText").textContent = EVENT_CONFIG.dateDisplay;
+            document.getElementById("eventTimeText").textContent = EVENT_CONFIG.timeDisplay;
+            document.getElementById("eventVenueName").textContent = EVENT_CONFIG.venueName;
+            document.getElementById("eventVenueAddress").textContent = EVENT_CONFIG.venueAddress;
+            document.getElementById("googleMapsIframe").src = EVENT_CONFIG.googleMapsEmbedUrl;
+            document.getElementById("googleMapsDirectBtn").href = EVENT_CONFIG.googleMapsDirectLink;
+
+            // 2. Ambil nama tamu dari URL parameter ?to=...
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestName = urlParams.get("to");
+            if (guestName && guestName.trim() !== "") {
+                const cleanName = guestName.trim();
+                document.getElementById("guestNameDisplay").textContent = cleanName;
+                document.getElementById("rsvpName").value = cleanName;
+            }
+
+            // 3. Jalankan Hitung Mundur, Efek Salju Emas, dan Muat Buku Tamu
+            startCountdown();
+            initGoldenSnow();
+            renderWishes();
+            initScrollReveal();
+        });
+
+        /**
+         * =========================================================
+         * ANIMASI BUKA AMPLOP & TRANSISI KE UNDANGAN
+         * =========================================================
+         */
+        let isOpened = false;
+        function openInvitation() {
+            if (isOpened) return;
+            isOpened = true;
+
+            const wrapper = document.getElementById("envelopeWrapper");
+            const overlay = document.getElementById("envelopeOverlay");
+            const musicBtn = document.getElementById("musicToggleBtn");
+
+            // Buka tutup amplop & keluarkan kartu
+            wrapper.classList.add("is-open");
+
+            // Mulai musik Natal
+            startMusic();
+
+            // Hilangkan layar amplop setelah animasi selesai
+            setTimeout(() => {
+                overlay.classList.add("opened");
+                musicBtn.classList.remove("opacity-0", "pointer-events-none");
+                // Picu animasi elemen pertama
+                triggerVisibleReveals();
+            }, 1150);
+        }
+
+        /**
+         * =========================================================
+         * PEMUTAR MUSIK NATAL (MP3 KUSTOM / BUILT-IN SILENT NIGHT)
+         * =========================================================
+         */
+        let isPlaying = false;
+        let customAudio = null;
+        let audioCtx = null;
+        let musicLoopTimer = null;
+
+        function startMusic() {
+            if (isPlaying) return;
+            isPlaying = true;
+            updateMusicButtonUI();
+
+            if (EVENT_CONFIG.customAudioMp3Url) {
+                if (!customAudio) {
+                    customAudio = new Audio(EVENT_CONFIG.customAudioMp3Url);
+                    customAudio.loop = true;
+                }
+                customAudio.play().catch(() => {
+                    playSynthesizedSilentNight();
+                });
+            } else {
+                playSynthesizedSilentNight();
+            }
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                isPlaying = false;
+                if (customAudio) customAudio.pause();
+                if (musicLoopTimer) clearTimeout(musicLoopTimer);
+                if (audioCtx && audioCtx.state === "running") audioCtx.suspend();
+            } else {
+                isPlaying = true;
+                if (customAudio) {
+                    customAudio.play();
+                } else {
+                    if (audioCtx && audioCtx.state === "suspended") {
+                        audioCtx.resume();
+                    }
+                    playSynthesizedSilentNight();
+                }
+            }
+            updateMusicButtonUI();
+        }
+
+        function updateMusicButtonUI() {
+            const icon = document.getElementById("musicIcon");
+            if (isPlaying) {
+                icon.classList.remove("spin-paused");
+            } else {
+                icon.classList.add("spin-paused");
+            }
+        }
+
+        // Melodi Music-Box "Silent Night" Lembut (100% Offline Tanpa Link Eksternal)
+        function playSynthesizedSilentNight() {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === "suspended") audioCtx.resume();
+
+                // Nada frekuensi (Hz) dan durasi (detik) untuk "Silent Night"
+                const notes = [
+                    { f: 392.00, d: 0.9 }, { f: 440.00, d: 0.3 }, { f: 392.00, d: 0.6 }, { f: 329.63, d: 1.5 }, // Si-lent night
+                    { f: 392.00, d: 0.9 }, { f: 440.00, d: 0.3 }, { f: 392.00, d: 0.6 }, { f: 329.63, d: 1.5 }, // Ho-ly night
+                    { f: 587.33, d: 1.2 }, { f: 587.33, d: 0.6 }, { f: 493.88, d: 1.5 }, // All is calm
+                    { f: 523.25, d: 1.2 }, { f: 523.25, d: 0.6 }, { f: 392.00, d: 1.5 }, // All is bright
+                    { f: 440.00, d: 1.2 }, { f: 440.00, d: 0.6 }, { f: 523.25, d: 0.9 }, { f: 493.88, d: 0.3 }, { f: 440.00, d: 0.6 }, // Round yon vir-gin
+                    { f: 392.00, d: 0.9 }, { f: 440.00, d: 0.3 }, { f: 392.00, d: 0.6 }, { f: 329.63, d: 1.5 }  // Mo-ther and child
+                ];
+
+                let time = audioCtx.currentTime + 0.1;
+                let totalDuration = 0;
+
+                notes.forEach(note => {
+                    if (!isPlaying) return;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(note.f, time);
+
+                    // Amplop suara lembut seperti kotak musik
+                    gain.gain.setValueAtTime(0.001, time);
+                    gain.gain.exponentialRampToValueAtTime(0.07, time + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, time + note.d + 0.4);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(time);
+                    osc.stop(time + note.d + 0.45);
+
+                    time += note.d;
+                    totalDuration += note.d;
+                });
+
+                if (musicLoopTimer) clearTimeout(musicLoopTimer);
+                musicLoopTimer = setTimeout(() => {
+                    if (isPlaying) playSynthesizedSilentNight();
+                }, (totalDuration + 1.2) * 1000);
+            } catch (e) {
+                console.warn("Audio sintetis menunggu interaksi pengguna:", e);
+            }
+        }
+
+        /**
+         * =========================================================
+         * HITUNG MUNDUR REAL-TIME (COUNTDOWN)
+         * =========================================================
+         */
+        function startCountdown() {
+            const targetDate = new Date(EVENT_CONFIG.dateISO).getTime();
+
+            function updateTimer() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance <= 0) {
+                    document.getElementById("cd-days").textContent = "00";
+                    document.getElementById("cd-hours").textContent = "00";
+                    document.getElementById("cd-minutes").textContent = "00";
+                    document.getElementById("cd-seconds").textContent = "00";
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+                document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+                document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, "0");
+                document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        /**
+         * =========================================================
+         * SIMPAN KE GOOGLE KALENDER
+         * =========================================================
+         */
+        function addToGoogleCalendar() {
+            const start = new Date(EVENT_CONFIG.dateISO);
+            const end = new Date(start.getTime() + 3 * 60 * 60 * 1000); // Durasi default 3 jam
+            const formatCalDate = (d) => d.toISOString().replace(/-|:|\.\d+/g, "");
+
+            const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(EVENT_CONFIG.title)}&dates=${formatCalDate(start)}/${formatCalDate(end)}&details=${encodeURIComponent("Undangan Perayaan Natal Ikatan Keluarga Besar Kanibararuko. Tuhan Yesus Memberkati.")}&location=${encodeURIComponent(EVENT_CONFIG.venueName + ", " + EVENT_CONFIG.venueAddress)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        /**
+         * =========================================================
+         * RSVP & BUKU TAMU KELUARGA (LOCALSTORAGE + GOOGLE SHEETS + WA)
+         * =========================================================
+         */
+        const STORAGE_KEY = "kanibararuko_natal_wishes_2026";
+        const defaultWishes = [
+            {
+                name: "Kel. Besar Bpk. Y. Kanibararuko",
+                status: "Hadir",
+                guests: "5+ Orang (Sekeluarga)",
+                message: "Selamat Hari Natal 2026! Kiranya damai sejahtera dan kasih Kristus senantiasa mempersatukan seluruh keluarga besar Kanibararuko.",
+                time: "Baru saja"
+            },
+            {
+                name: "Sdr. Lukas & Keluarga",
+                status: "Hadir",
+                guests: "3 Orang",
+                message: "Shalom keluarga besar, puji Tuhan kami siap hadir dalam perayaan Natal bersama. Tuhan Yesus memberkati panitia dan kita semua.",
+                time: "1 jam lalu"
+            }
+        ];
+
+        function getWishes() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                return saved ? JSON.parse(saved) : defaultWishes;
+            } catch {
+                return defaultWishes;
+            }
+        }
+
+        function renderWishes() {
+            const wishes = getWishes();
+            const listEl = document.getElementById("wishesList");
+            const countEl = document.getElementById("wishesCount");
+
+            countEl.textContent = `${wishes.length} Ucapan`;
+            listEl.innerHTML = wishes.map(item => `
+                <div class="bg-maroon-950/80 border border-gold-400/25 rounded-2xl p-4">
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <div>
+                            <h4 class="font-semibold text-sm text-gold-200">${escapeHtml(item.name)}</h4>
+                            <span class="text-[11px] text-gold-300/70">${escapeHtml(item.guests)}</span>
+                        </div>
+                        <span class="text-[11px] px-2.5 py-0.5 rounded-full font-medium ${item.status === 'Hadir' ? 'bg-emerald-900/70 text-emerald-200 border border-emerald-500/40' : 'bg-amber-900/70 text-amber-200 border border-amber-500/40'}">
+                            ${escapeHtml(item.status)}
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gold-100/90 leading-relaxed mt-2">“${escapeHtml(item.message)}”</p>
+                </div>
+            `).join("");
+        }
+
+        function showRsvpFeedback(text) {
+            const alertBox = document.getElementById("rsvpAlert");
+            alertBox.textContent = text;
+            alertBox.classList.remove("hidden");
+            setTimeout(() => alertBox.classList.add("hidden"), 6000);
+        }
+
+        async function handleRsvpSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById("rsvpName").value.trim();
+            const status = document.getElementById("rsvpStatus").value;
+            const guests = document.getElementById("rsvpGuests").value;
+            const message = document.getElementById("rsvpMessage").value.trim();
+
+            if (!name || !message) return;
+
+            const newWish = { name, status, guests, message, time: "Baru saja" };
+            const wishes = getWishes();
+            wishes.unshift(newWish);
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+            } catch (err) {
+                console.warn("Penyimpanan lokal penuh:", err);
+            }
+
+            renderWishes();
+
+            // Jika URL Google Apps Script diisi, kirim data ke Google Sheets
+            if (EVENT_CONFIG.googleScriptUrl) {
+                try {
+                    await fetch(EVENT_CONFIG.googleScriptUrl, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(newWish)
+                    });
+                } catch (err) {
+                    console.warn("Gagal mengirim ke Google Sheets:", err);
+                }
+            }
+
+            document.getElementById("rsvpMessage").value = "";
+            showRsvpFeedback("Terima kasih! Konfirmasi kehadiran dan ucapan Natal Anda telah tercatat di Buku Tamu Keluarga.");
+        }
+
+        function sendViaWhatsApp() {
+            const name = document.getElementById("rsvpName").value.trim() || "Anggota Keluarga";
+            const status = document.getElementById("rsvpStatus").value;
+            const guests = document.getElementById("rsvpGuests").value;
+            const message = document.getElementById("rsvpMessage").value.trim() || "Selamat Hari Natal & Tahun Baru!";
+
+            const waText = `*KONFIRMASI KEHADIRAN (RSVP)*\n` +
+                           `*Perayaan Natal Ikatan Keluarga Besar Kanibararuko*\n\n` +
+                           `• *Nama:* ${name}\n` +
+                           `• *Kehadiran:* ${status}\n` +
+                           `• *Jumlah Hadir:* ${guests}\n` +
+                           `• *Ucapan & Doa:* _"${message}"_\n\n` +
+                           `Terima kasih, Tuhan Yesus memberkati.`;
+
+            const waUrl = `https://wa.me/${EVENT_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        /**
+         * =========================================================
+         * EFEK PARTIKEL SALJU & CAHAYA EMAS HALUS (CANVAS)
+         * =========================================================
+         */
+        function initGoldenSnow() {
+            const canvas = document.getElementById("snowCanvas");
+            const ctx = canvas.getContext("2d");
+            let width = (canvas.width = window.innerWidth);
+            let height = (canvas.height = window.innerHeight);
+
+            window.addEventListener("resize", () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const particleCount = Math.min(55, Math.floor(width / 18));
+            const particles = Array.from({ length: particleCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.5 + 0.8,
+                speedY: Math.random() * 0.7 + 0.25,
+                speedX: (Math.random() - 0.5) * 0.4,
+                alpha: Math.random() * 0.6 + 0.2
+            }));
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(243, 229, 171, ${p.alpha})`;
+                    ctx.fill();
+
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+
+                    if (p.y > height) {
+                        p.y = -5;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x > width) p.x = 0;
+                    if (p.x < 0) p.x = width;
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        /**
+         * =========================================================
+         * ANIMASI MUNCUL SAAT DI-SCROLL (SCROLL REVEAL)
+         * =========================================================
+         */
+        function triggerVisibleReveals() {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight - 60) {
+                    el.classList.add("active");
+                }
+            });
+        }
+
+        function initScrollReveal() {
+            window.addEventListener("scroll", triggerVisibleReveals, { passive: true });
+        }
+    </script>
+</body>
+</html>
