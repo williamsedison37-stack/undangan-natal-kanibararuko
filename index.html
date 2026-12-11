@@ -764,8 +764,8 @@
             // URL Web App Google Apps Script untuk sinkronisasi RSVP & Buku Tamu dengan Google Sheets
             googleScriptUrl: "https://script.google.com/macros/s/AKfycbwlSODhnidaVMf_5DECW2SLMoiW6zMrpYXg-r3SXabwcFHQLtDnIjAIzdn0TtOeJS8_Kw/exec",
 
-            // Opsional: Link file MP3 lagu Natal (Jika dikosongkan "", sistem otomatis memainkan melodi music-box "Silent Night")
-            customAudioMp3Url: ""
+            // Berkas audio lokal lagu Natal (Jika tidak ditemukan/kosong, sistem memutar melodi cadangan "Silent Night")
+            customAudioMp3Url: "natal-di-hatiku.mp3"
         };
 
         /**
@@ -847,27 +847,48 @@
 
         /**
          * =========================================================
-         * PEMUTAR MUSIK NATAL (MP3 KUSTOM / BUILT-IN SILENT NIGHT)
+         * PEMUTAR MUSIK NATAL (BERKAS LOKAL MP3 / CADANGAN SILENT NIGHT)
          * =========================================================
          */
         let isPlaying = false;
+        let usingCustomAudio = false;
         let customAudio = null;
         let audioCtx = null;
         let musicLoopTimer = null;
+
+        function prepareCustomAudio(src) {
+            const audio = new Audio(src);
+            audio.loop = true;
+            audio.preload = "auto";
+            audio.addEventListener("error", () => {
+                usingCustomAudio = false;
+                customAudio = null;
+                if (isPlaying) {
+                    playSynthesizedSilentNight();
+                }
+            });
+            return audio;
+        }
 
         function startMusic() {
             if (isPlaying) return;
             isPlaying = true;
             updateMusicButtonUI();
-            if (EVENT_CONFIG.customAudioMp3Url) {
+
+            const audioSrc = (EVENT_CONFIG.customAudioMp3Url || "").trim();
+            if (audioSrc) {
+                usingCustomAudio = true;
                 if (!customAudio) {
-                    customAudio = new Audio(EVENT_CONFIG.customAudioMp3Url);
-                    customAudio.loop = true;
+                    customAudio = prepareCustomAudio(audioSrc);
                 }
                 customAudio.play().catch(() => {
-                    playSynthesizedSilentNight();
+                    usingCustomAudio = false;
+                    if (isPlaying) {
+                        playSynthesizedSilentNight();
+                    }
                 });
             } else {
+                usingCustomAudio = false;
                 playSynthesizedSilentNight();
             }
         }
@@ -875,13 +896,19 @@
         function toggleMusic() {
             if (isPlaying) {
                 isPlaying = false;
-                if (customAudio) customAudio.pause();
+                if (customAudio && usingCustomAudio) {
+                    customAudio.pause();
+                }
                 if (musicLoopTimer) clearTimeout(musicLoopTimer);
                 if (audioCtx && audioCtx.state === "running") audioCtx.suspend();
             } else {
                 isPlaying = true;
-                if (customAudio) {
-                    customAudio.play();
+                const audioSrc = (EVENT_CONFIG.customAudioMp3Url || "").trim();
+                if (audioSrc && usingCustomAudio && customAudio) {
+                    customAudio.play().catch(() => {
+                        usingCustomAudio = false;
+                        playSynthesizedSilentNight();
+                    });
                 } else {
                     if (audioCtx && audioCtx.state === "suspended") {
                         audioCtx.resume();
@@ -901,7 +928,7 @@
             }
         }
 
-        // Melodi Music-Box "Silent Night" Lembut (100% Offline Tanpa Link Eksternal)
+        // Melodi Music-Box "Silent Night" Lembut (Cadangan Offline Tanpa Link Eksternal)
         function playSynthesizedSilentNight() {
             try {
                 if (!audioCtx) {
