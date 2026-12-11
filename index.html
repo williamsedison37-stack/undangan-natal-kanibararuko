@@ -20,19 +20,19 @@
             theme: {
                 extend: {
                     colors: {
-                        maroon: {
-                            950: '#240202',
-                            900: '#3D0404',
-                            800: '#59080E',
-                            700: '#750D16',
+                        navy: {
+                            950: '#060B19',
+                            900: '#0B152C',
+                            800: '#122244',
+                            700: '#1A3160',
                         },
                         gold: {
-                            100: '#FBF5D9',
-                            200: '#F3E5AB',
-                            300: '#E6C86E',
-                            400: '#D4AF37',
-                            500: '#B8860B',
-                            600: '#8A6205',
+                            100: '#FFFFFF',
+                            200: '#FBF5D9',
+                            300: '#F3D97E',
+                            400: '#E5B83B',
+                            500: '#C69316',
+                            600: '#9A6F09',
                         }
                     },
                     fontFamily: {
@@ -46,18 +46,18 @@
         }
     </script>
     <style>
-        /* Latar Belakang Tekstur Velvet Maroon & Partikel */
+        /* Latar Belakang Malam Biru Dongker (Navy) & Cahaya Terang Emas */
         body {
-            background-color: #240202;
+            background-color: #060B19;
             background-image: 
-                radial-gradient(circle at 50% 0%, rgba(117, 13, 22, 0.45) 0%, rgba(36, 2, 2, 0.95) 75%),
-                repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.02) 0px, rgba(212, 175, 55, 0.02) 2px, transparent 2px, transparent 8px);
-            color: #FBF5D9;
+                radial-gradient(circle at 50% 0%, rgba(26, 49, 96, 0.55) 0%, rgba(6, 11, 25, 0.96) 75%),
+                repeating-linear-gradient(45deg, rgba(229, 184, 59, 0.025) 0px, rgba(229, 184, 59, 0.025) 2px, transparent 2px, transparent 8px);
+            color: #F8FAFC;
             overflow-x: hidden;
         }
-        /* Efek Teks Emas Metalik */
+        /* Efek Teks Kuning Emas & Putih Bercahaya */
         .text-gold-foil {
-            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 35%, #FFF2B2 50%, #B8860B 75%, #F3E5AB 100%);
+            background: linear-gradient(135deg, #FFFFFF 0%, #F3D97E 30%, #E5B83B 55%, #FFF7D6 75%, #E5B83B 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-size: 200% auto;
@@ -66,36 +66,36 @@
         @keyframes shineGold {
             to { background-position: 200% center; }
         }
-        /* Efek Tombol Emas Mewah */
+        /* Efek Tombol Emas Bercahaya */
         .btn-gold {
-            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B8860B 100%);
-            color: #240202;
-            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+            background: linear-gradient(135deg, #FBF5D9 0%, #E5B83B 50%, #C69316 100%);
+            color: #060B19;
+            box-shadow: 0 4px 22px rgba(229, 184, 59, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.85);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .btn-gold:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 28px rgba(229, 184, 59, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.95);
             filter: brightness(1.06);
         }
         .btn-gold:active {
             transform: translateY(0);
         }
-        /* Bingkai Kartu Kaca Maroon */
+        /* Bingkai Kartu Kaca Navy Gelap & Aksen Cahaya Emas */
         .luxury-card {
-            background: linear-gradient(160deg, rgba(61, 4, 4, 0.82) 0%, rgba(36, 2, 2, 0.92) 100%);
+            background: linear-gradient(160deg, rgba(11, 21, 44, 0.86) 0%, rgba(6, 11, 25, 0.94) 100%);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(212, 175, 55, 0.06);
+            border: 1px solid rgba(229, 184, 59, 0.35);
+            box-shadow: 0 15px 38px rgba(0, 0, 0, 0.65), inset 0 0 28px rgba(229, 184, 59, 0.06);
         }
         /* =========================================================
-           ANIMASI AMPLOP 3D INTERAKTIF
+           ANIMASI AMPLOP 3D INTERAKTIF (NAVY, EMAS & PUTIH)
            ========================================================= */
         .envelope-overlay {
             position: fixed;
             inset: 0;
             z-index: 50;
-            background: radial-gradient(circle at center, #59080E 0%, #240202 85%);
+            background: radial-gradient(circle at center, #122244 0%, #060B19 85%);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -118,23 +118,23 @@
             position: relative;
             width: 100%;
             height: 100%;
-            background: linear-gradient(145deg, #6B0F1A, #3D0404);
+            background: linear-gradient(145deg, #162B54, #0B152C);
             border-radius: 12px;
-            border: 2px solid #D4AF37;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75), 0 0 30px rgba(212, 175, 55, 0.2);
+            border: 2px solid #E5B83B;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 0 0 35px rgba(229, 184, 59, 0.22);
             overflow: visible;
         }
-        /* Kartu Undangan di Dalam Amplop */
+        /* Kartu Undangan Putih Bersih di Dalam Amplop */
         .envelope-letter {
             position: absolute;
             left: 5%;
             right: 5%;
             bottom: 8%;
             height: 84%;
-            background: linear-gradient(to bottom, #FFFDF5, #F7EED3);
-            color: #3D0404;
+            background: linear-gradient(to bottom, #FFFFFF, #FBF5D9);
+            color: #0B152C;
             border-radius: 8px;
-            border: 1px solid #D4AF37;
+            border: 1px solid #E5B83B;
             padding: 16px;
             text-align: center;
             display: flex;
@@ -143,7 +143,7 @@
             align-items: center;
             z-index: 2;
             transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.35);
         }
         .envelope-wrapper.is-open .envelope-letter {
             transform: translateY(-55%);
@@ -161,15 +161,15 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, #59080E 48%, #47050A 52%);
+            background: linear-gradient(135deg, #122244 48%, #0C1832 52%);
             clip-path: polygon(0 0, 52% 55%, 0 100%);
-            border-right: 1px solid rgba(212, 175, 55, 0.4);
+            border-right: 1px solid rgba(229, 184, 59, 0.4);
         }
         .envelope-pocket::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(225deg, #59080E 48%, #47050A 52%);
+            background: linear-gradient(225deg, #122244 48%, #0C1832 52%);
             clip-path: polygon(100% 0, 48% 55%, 100% 100%);
         }
         .envelope-bottom {
@@ -177,7 +177,7 @@
             inset: 0;
             z-index: 4;
             pointer-events: none;
-            background: linear-gradient(to top, #4A0404 0%, #6B0F1A 100%);
+            background: linear-gradient(to top, #091226 0%, #162B54 100%);
             clip-path: polygon(0 100%, 50% 48%, 100% 100%);
             border-radius: 0 0 10px 10px;
         }
@@ -187,7 +187,7 @@
             inset: 0;
             z-index: 4;
             pointer-events: none;
-            background: #D4AF37;
+            background: #E5B83B;
             clip-path: polygon(0 100%, 50% 47%, 100% 100%, 98.5% 100%, 50% 48.8%, 1.5% 100%);
         }
         /* Tutup Atas Amplop (Flap) */
@@ -197,7 +197,7 @@
             left: 0;
             width: 100%;
             height: 60%;
-            background: linear-gradient(to bottom, #750D16 0%, #4A0404 100%);
+            background: linear-gradient(to bottom, #1A3160 0%, #0B152C 100%);
             clip-path: polygon(0 0, 100% 0, 50% 95%);
             transform-origin: top center;
             transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
@@ -209,7 +209,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: #D4AF37;
+            background: #E5B83B;
             clip-path: polygon(0 0, 2% 0, 50% 92%, 98% 0, 100% 0, 50% 95%);
         }
         .envelope-wrapper.is-open .envelope-flap {
@@ -225,19 +225,19 @@
             width: 68px;
             height: 68px;
             border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #FFF2B2 0%, #D4AF37 45%, #8A6205 90%, #5C3F02 100%);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.65), inset 0 2px 4px rgba(255,255,255,0.8), inset 0 -3px 6px rgba(92, 63, 2, 0.9);
+            background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #F3D97E 35%, #E5B83B 70%, #9A6F09 100%);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.7), 0 0 20px rgba(229, 184, 59, 0.45), inset 0 2px 4px rgba(255,255,255,0.9);
             z-index: 6;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             transition: all 0.4s ease;
-            border: 3px double rgba(61, 4, 4, 0.45);
+            border: 3px double rgba(11, 21, 44, 0.55);
         }
         .wax-seal:hover {
             transform: translate(-50%, -50%) scale(1.08);
-            box-shadow: 0 8px 22px rgba(212, 175, 55, 0.6), inset 0 2px 5px rgba(255,255,255,0.9);
+            box-shadow: 0 8px 25px rgba(229, 184, 59, 0.7), inset 0 2px 5px rgba(255,255,255,0.95);
         }
         .envelope-wrapper.is-open .wax-seal {
             opacity: 0;
@@ -267,37 +267,40 @@
         }
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #240202; }
-        ::-webkit-scrollbar-thumb { background: #8A6205; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+        ::-webkit-scrollbar-track { background: #060B19; }
+        ::-webkit-scrollbar-thumb { background: #9A6F09; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #E5B83B; }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-gold-400 selection:text-maroon-950">
-    <!-- Canvas Salju Emas Halus di Latar Belakang -->
+<body class="font-sans antialiased selection:bg-gold-400 selection:text-navy-950">
+    <!-- Canvas Cahaya & Partikel Emas Halus di Latar Belakang -->
     <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
 
     <!-- =========================================================
          1. OVERLAY SAMPUL AMPLOP 3D INTERAKTIF
          ========================================================= -->
     <div id="envelopeOverlay" class="envelope-overlay px-4">
-        <!-- Ornamen Bintang Atas -->
+        <!-- Ornamen Lilin / Terang Atas -->
         <div class="text-center mb-6 z-20">
             <p class="font-script text-3xl sm:text-4xl text-gold-300 mb-1">Undangan Perayaan Natal</p>
             <h2 class="font-cinzel text-lg sm:text-xl font-bold tracking-widest text-gold-foil uppercase">
                 Ikatan Keluarga Kanibararuko
             </h2>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-white/75 mt-1">
+                Satu Kasih, Menyinari Sesama
+            </p>
         </div>
         <!-- Amplop 3D -->
         <div id="envelopeWrapper" class="envelope-wrapper z-20">
             <div class="envelope-body">
                 <!-- Kartu Kecil di Dalam Amplop -->
                 <div class="envelope-letter">
-                    <i class="fa-solid fa-star text-gold-500 text-lg mb-1"></i>
-                    <p class="font-script text-2xl text-maroon-800">Selamat Natal</p>
-                    <p class="font-cinzel text-xs font-bold tracking-wider text-maroon-900 mt-1">
-                        IKATAN KELUARGA <br>KANIBARARUKO
+                    <i class="fa-solid fa-fire-flame-curved text-gold-500 text-lg mb-1"></i>
+                    <p class="font-script text-2xl text-navy-800">Selamat Natal</p>
+                    <p class="font-cinzel text-xs font-bold tracking-wider text-navy-900 mt-1">
+                        IKATAN KELUARGA<br>KANIBARARUKO
                     </p>
-                    <p class="text-[11px] text-maroon-700 mt-2 italic">Membuka lembaran sukacita...</p>
+                    <p class="text-[11px] text-navy-700 mt-2 italic">“Satu Kasih, Menyinari Sesama”</p>
                 </div>
                 <!-- Lipatan Amplop -->
                 <div class="envelope-pocket"></div>
@@ -307,16 +310,16 @@
                 <!-- Segel Lilin Emas (Wax Seal) -->
                 <button id="waxSealBtn" aria-label="Buka Segel Amplop" class="wax-seal group" onclick="openInvitation()">
                     <div class="text-center">
-                        <span class="font-cinzel font-black text-2xl text-maroon-900 block leading-none">K</span>
-                        <i class="fa-solid fa-star text-[8px] text-maroon-900 block mt-0.5"></i>
+                        <span class="font-cinzel font-black text-2xl text-navy-900 block leading-none">K</span>
+                        <i class="fa-solid fa-star text-[8px] text-navy-900 block mt-0.5"></i>
                     </div>
                 </button>
             </div>
         </div>
         <!-- Kepada Yth (Dinamis dari URL ?to=Nama+Tamu) -->
-        <div class="text-center z-20 max-w-md w-full bg-maroon-950/75 border border-gold-400/40 rounded-2xl p-5 backdrop-blur-md shadow-2xl">
-            <p class="text-xs uppercase tracking-[0.2em] text-gold-300/80 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
-            <h3 id="guestNameDisplay" class="font-playfair text-xl sm:text-2xl font-bold text-gold-100 mb-4 break-words">
+        <div class="text-center z-20 max-w-md w-full bg-navy-950/80 border border-gold-400/45 rounded-2xl p-5 backdrop-blur-md shadow-2xl">
+            <p class="text-xs uppercase tracking-[0.2em] text-gold-300/90 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <h3 id="guestNameDisplay" class="font-playfair text-xl sm:text-2xl font-bold text-white mb-4 break-words">
                 Bapak/Ibu/Saudara/i Terkasih
             </h3>
             <button id="openBtn" onclick="openInvitation()" class="btn-gold w-full sm:w-auto px-8 py-3.5 rounded-full font-semibold text-sm tracking-wider uppercase flex items-center justify-center gap-2.5 mx-auto cursor-pointer">
@@ -330,7 +333,7 @@
          TOMBOL KONTROL MUSIK MENGAMBANG (FLOATING)
          ========================================================= -->
     <button id="musicToggleBtn" onclick="toggleMusic()" title="Putar / Hentikan Musik Natal"
-        class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full btn-gold flex items-center justify-center shadow-2xl border-2 border-maroon-900 opacity-0 pointer-events-none transition-opacity duration-500">
+        class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full btn-gold flex items-center justify-center shadow-2xl border-2 border-navy-900 opacity-0 pointer-events-none transition-opacity duration-500">
         <i id="musicIcon" class="fa-solid fa-compact-disc text-xl spin-music"></i>
     </button>
 
@@ -359,13 +362,13 @@
                 <circle cx="20" cy="20" r="4" fill="currentColor"/>
             </svg>
 
-            <!-- Ikon Bintang Natal -->
-            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-maroon-950/80 border border-gold-400/50 text-gold-300 mb-4 shadow-lg">
-                <i class="fa-solid fa-star text-2xl animate-pulse"></i>
+            <!-- Simbol Utama: Lentera / Lilin Induk -->
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-navy-950/90 border border-gold-400/60 text-gold-300 mb-4 shadow-[0_0_25px_rgba(229,184,59,0.3)]">
+                <i class="fa-solid fa-fire-flame-curved text-2xl animate-pulse"></i>
             </div>
 
             <p class="font-script text-3xl sm:text-5xl text-gold-300 mb-2">Selamat Hari Natal & Tahun Baru</p>
-            <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-gold-200/80 mb-6">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-white/80 mb-6">
                 Perayaan Natal Bersama
             </p>
 
@@ -376,23 +379,33 @@
             <!-- Garis Pemisah Elegan -->
             <div class="flex items-center justify-center gap-3 my-6">
                 <span class="h-px w-16 sm:w-24 bg-gradient-to-r from-transparent to-gold-400"></span>
-                <i class="fa-solid fa-holly-berry text-gold-400 text-sm"></i>
+                <i class="fa-solid fa-star text-gold-400 text-sm"></i>
                 <span class="h-px w-16 sm:w-24 bg-gradient-to-l from-transparent to-gold-400"></span>
             </div>
 
-            <!-- TEMA NATAL -->
-            <div class="max-w-xl mx-auto mb-5">
-                <span class="inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-gold-400 bg-maroon-950/80 border border-gold-400/35 px-3.5 py-1 rounded-full mb-2">
-                    Tema Natal
-                </span>
-                <p id="christmasThemeText" class="font-playfair text-xl sm:text-2xl font-bold text-gold-200 leading-snug">
-                    “Terang itu bercahaya di dalam kegelapan”
-                </p>
+            <!-- TEMA & SUB-TEMA NATAL -->
+            <div class="max-w-xl mx-auto mb-6 space-y-3">
+                <div>
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-gold-400 bg-navy-950/90 border border-gold-400/40 px-3.5 py-1 rounded-full mb-2">
+                        Tema Natal
+                    </span>
+                    <p id="christmasThemeText" class="font-playfair text-xl sm:text-2xl font-bold text-white leading-snug">
+                        “Terang Bercahaya di Dalam Kegelapan”
+                    </p>
+                </div>
+                <div class="pt-1">
+                    <span class="inline-block text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-300/90 mb-1">
+                        Sub-Tema
+                    </span>
+                    <p id="christmasSubThemeText" class="font-playfair italic text-base sm:text-lg font-semibold text-gold-300">
+                        “Satu Kasih, Menyinari Sesama”
+                    </p>
+                </div>
             </div>
 
             <!-- Ayat Alkitab -->
-            <blockquote class="max-w-xl mx-auto bg-maroon-950/60 border border-gold-400/25 rounded-2xl p-5 sm:p-6 mb-8">
-                <p class="font-playfair italic text-base sm:text-lg text-gold-100 leading-relaxed mb-2">
+            <blockquote class="max-w-xl mx-auto bg-navy-950/70 border border-gold-400/25 rounded-2xl p-5 sm:p-6 mb-8">
+                <p class="font-playfair italic text-base sm:text-lg text-white/95 leading-relaxed mb-2">
                     “Kemuliaan bagi Allah di tempat yang mahatinggi dan damai sejahtera di bumi di antara manusia yang berkenan kepada-Nya.”
                 </p>
                 <footer class="text-xs sm:text-sm font-semibold tracking-widest uppercase text-gold-400">
@@ -404,21 +417,21 @@
             <div>
                 <p class="text-xs uppercase tracking-[0.2em] text-gold-300 mb-3">Menuju Hari Sukacita</p>
                 <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
-                    <div class="bg-maroon-950/90 border border-gold-400/40 rounded-2xl py-3 px-2 shadow-inner">
+                    <div class="bg-navy-950/90 border border-gold-400/40 rounded-2xl py-3 px-2 shadow-inner">
                         <span id="cd-days" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-300 block">00</span>
-                        <span class="text-[11px] uppercase tracking-wider text-gold-100/70">Hari</span>
+                        <span class="text-[11px] uppercase tracking-wider text-white/75">Hari</span>
                     </div>
-                    <div class="bg-maroon-950/90 border border-gold-400/40 rounded-2xl py-3 px-2 shadow-inner">
+                    <div class="bg-navy-950/90 border border-gold-400/40 rounded-2xl py-3 px-2 shadow-inner">
                         <span id="cd-hours" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-300 block">00</span>
-                        <span class="text-[11px] uppercase tracking-wider text-gold-100/70">Jam</span>
+                        <span class="text-[11px] uppercase tracking-wider text-white/75">Jam</span>
                     </div>
-                    <div class="bg-maroon-950/90 border border-gold-400/40 rounded-2xl py-3 px-2 shadow-inner">
+                    <div class="bg-navy-950/90 border border-gold-400/40 rounded-2xl py-3 px-2 shadow-inner">
                         <span id="cd-minutes" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-300 block">00</span>
-                        <span class="text-[11px] uppercase tracking-wider text-gold-100/70">Menit</span>
+                        <span class="text-[11px] uppercase tracking-wider text-white/75">Menit</span>
                     </div>
-                    <div class="bg-maroon-950/90 border border-gold-400/40 rounded-2xl py-3 px-2 shadow-inner">
+                    <div class="bg-navy-950/90 border border-gold-400/40 rounded-2xl py-3 px-2 shadow-inner">
                         <span id="cd-seconds" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-300 block">00</span>
-                        <span class="text-[11px] uppercase tracking-wider text-gold-100/70">Detik</span>
+                        <span class="text-[11px] uppercase tracking-wider text-white/75">Detik</span>
                     </div>
                 </div>
             </div>
@@ -427,10 +440,10 @@
         <!-- KATA SAMBUTAN / PEMBUKA -->
         <section class="luxury-card rounded-3xl p-6 sm:p-10 text-center reveal">
             <h2 class="font-script text-3xl sm:text-4xl text-gold-300 mb-3">Shalom & Salam Kasih dalam Kristus</h2>
-            <p class="text-sm sm:text-base text-gold-100/90 leading-relaxed max-w-2xl mx-auto">
-                Dengan penuh rasa syukur dan sukacita atas kelahiran Juruselamat kita Yesus Kristus, kami mengundang Bapak/Ibu/Saudara/i sekalian untuk hadir dan bersukacita bersama dalam 
+            <p class="text-sm sm:text-base text-white/90 leading-relaxed max-w-2xl mx-auto">
+                Dengan penuh rasa syukur dan sukacita atas kelahiran Juruselamat kita Yesus Kristus yang membawa terang menembus kegelapan, kami mengundang Bapak/Ibu/Saudara/i sekalian untuk hadir dan bersukacita bersama dalam 
                 <strong class="text-gold-300 font-semibold">Perayaan Natal Ikatan Keluarga Besar “Kanibararuko”</strong>.
-                Kehadiran Bapak/Ibu/Saudara/i merupakan sukacita dan berkat yang melengkapi persekutuan Ikatan Keluarga Kanibararuko.
+                Melalui satu kasih yang menyatukan seluruh keluarga, biarlah terang Kristus memancar keluar untuk menyinari sesama.
             </p>
         </section>
 
@@ -440,61 +453,81 @@
             <h2 class="font-cinzel text-lg sm:text-xl font-bold text-gold-foil tracking-wider uppercase mb-6">
                 Ibadah Syukur Natal
             </h2>
-
-            <div class="max-w-xs mx-auto bg-maroon-950/75 border border-gold-400/40 rounded-2xl p-5 shadow-xl">
-                <div class="w-40 h-44 mx-auto rounded-2xl overflow-hidden border-2 border-gold-400/70 shadow-lg bg-maroon-900 mb-4 flex items-center justify-center">
+            <div class="max-w-xs mx-auto bg-navy-950/80 border border-gold-400/40 rounded-2xl p-5 shadow-xl">
+                <div class="w-40 h-44 mx-auto rounded-2xl overflow-hidden border-2 border-gold-400/70 shadow-lg bg-navy-900 mb-4 flex items-center justify-center">
                     <img id="pastorPhoto" src="pendeta.jpg" alt="Foto Pelayan Firman"
                          onerror="this.style.display='none'; document.getElementById('pastorFallbackIcon').classList.remove('hidden');"
                          class="w-full h-full object-cover object-top">
-                    <div id="pastorFallbackIcon" class="hidden text-gold-300/60 flex flex-col items-center justify-center p-4">
+                    <div id="pastorFallbackIcon" class="hidden text-gold-300/70 flex flex-col items-center justify-center p-4">
                         <i class="fa-solid fa-user-tie text-4xl mb-2"></i>
                         <span class="text-[10px] uppercase tracking-wider">Foto Pelayan</span>
                     </div>
                 </div>
-                <h3 id="pastorNameDisplay" class="font-playfair text-lg sm:text-xl font-bold text-gold-100 leading-snug">
+                <h3 id="pastorNameDisplay" class="font-playfair text-lg sm:text-xl font-bold text-white leading-snug">
                     Pdt. Nama Pelayan / Pendeta
                 </h3>
-                <p id="pastorRoleDisplay" class="text-xs uppercase tracking-widest text-gold-300/80 mt-1.5">
+                <p id="pastorRoleDisplay" class="text-xs uppercase tracking-widest text-gold-300/85 mt-1.5">
                     Pelayan Firman
                 </p>
             </div>
         </section>
 
-        <!-- DETAIL WAKTU & LOKASI + GOOGLE MAPS -->
+        <!-- DETAIL WAKTU, LOKASI, DRESS CODE + GOOGLE MAPS -->
         <section class="luxury-card rounded-3xl p-6 sm:p-10 reveal">
             <div class="text-center mb-8">
-                <p class="font-script text-3xl sm:text-4xl text-gold-300">Waktu & Tempat</p>
+                <p class="font-script text-3xl sm:text-4xl text-gold-300">Waktu, Tempat & Nuansa</p>
                 <h2 class="font-cinzel text-xl sm:text-2xl font-bold text-gold-foil tracking-wider uppercase mt-1">
                     Pelaksanaan Perayaan Natal
                 </h2>
             </div>
+
             <!-- Grid Waktu & Tempat -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6">
                 <!-- Kartu Waktu -->
-                <div class="bg-maroon-950/75 border border-gold-400/35 rounded-2xl p-6 text-center flex flex-col items-center justify-center">
+                <div class="bg-navy-950/80 border border-gold-400/35 rounded-2xl p-6 text-center flex flex-col items-center justify-center">
                     <div class="w-12 h-12 rounded-full bg-gold-400/15 border border-gold-400/50 flex items-center justify-center text-gold-300 mb-3">
                         <i class="fa-regular fa-calendar-check text-xl"></i>
                     </div>
                     <h3 class="font-cinzel text-base font-bold text-gold-300 uppercase tracking-wider mb-2">Hari & Waktu</h3>
-                    <p id="eventDateText" class="font-playfair text-lg font-semibold text-gold-100">Sabtu, 12 Desember 2026</p>
-                    <p id="eventTimeText" class="text-sm text-gold-200/80 mt-1">Pukul 17.00 WIT – Selesai</p>
-                    <button onclick="addToGoogleCalendar()" class="mt-4 text-xs font-semibold text-gold-300 hover:text-gold-100 underline underline-offset-4 flex items-center gap-1.5 cursor-pointer">
+                    <p id="eventDateText" class="font-playfair text-lg font-semibold text-white">Selasa, 15 Desember 2026</p>
+                    <p id="eventTimeText" class="text-sm text-white/80 mt-1">Pukul 17.00 WIT – Selesai</p>
+                    <button onclick="addToGoogleCalendar()" class="mt-4 text-xs font-semibold text-gold-300 hover:text-white underline underline-offset-4 flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-calendar-plus"></i> Simpan ke Google Kalender
                     </button>
                 </div>
                 <!-- Kartu Lokasi -->
-                <div class="bg-maroon-950/75 border border-gold-400/35 rounded-2xl p-6 text-center flex flex-col items-center justify-center">
+                <div class="bg-navy-950/80 border border-gold-400/35 rounded-2xl p-6 text-center flex flex-col items-center justify-center">
                     <div class="w-12 h-12 rounded-full bg-gold-400/15 border border-gold-400/50 flex items-center justify-center text-gold-300 mb-3">
                         <i class="fa-solid fa-location-dot text-xl"></i>
                     </div>
                     <h3 class="font-cinzel text-base font-bold text-gold-300 uppercase tracking-wider mb-2">Lokasi Acara</h3>
-                    <p id="eventVenueName" class="font-playfair text-lg font-semibold text-gold-100">Keluarga I. S. Sangeenafa Kamkey</p>
-                    <p id="eventVenueAddress" class="text-sm text-gold-200/80 mt-1">Kamkey, Abepura, Kota Jayapura, Papua</p>
+                    <p id="eventVenueName" class="font-playfair text-lg font-semibold text-white">Komp. Kamkey (Barak Wonti)</p>
+                    <p id="eventVenueAddress" class="text-sm text-white/80 mt-1">Kamkey, Abepura, Kota Jayapura, Papua</p>
                 </div>
             </div>
+
+            <!-- Kartu Dress Code Sesuai Konsep Acara -->
+            <div class="bg-navy-950/80 border border-gold-400/35 rounded-2xl p-5 text-center mb-8">
+                <div class="inline-flex items-center gap-2 text-gold-300 font-cinzel text-sm font-bold uppercase tracking-wider mb-1.5">
+                    <i class="fa-solid fa-shirt"></i>
+                    <span>Dress Code Nuansa Natal</span>
+                </div>
+                <p class="font-playfair text-base sm:text-lg font-semibold text-white">
+                    Biru Dongker (Navy) • Putih • Kuning Emas
+                </p>
+                <div class="flex items-center justify-center gap-3 my-2.5">
+                    <span class="w-5 h-5 rounded-full bg-[#0B152C] border border-gold-300/70 shadow" title="Biru Dongker (Navy)"></span>
+                    <span class="w-5 h-5 rounded-full bg-white border border-gold-300/70 shadow" title="Putih"></span>
+                    <span class="w-5 h-5 rounded-full bg-[#E5B83B] border border-white/70 shadow" title="Kuning Emas"></span>
+                </div>
+                <p class="text-xs text-white/75">
+                    Rapi, sopan, dan nyaman untuk berbaur lintas usia dalam hangatnya kebersamaan keluarga.
+                </p>
+            </div>
+
             <!-- Peta Google Maps Interaktif -->
             <div class="space-y-4">
-                <div class="rounded-2xl overflow-hidden border-2 border-gold-400/50 shadow-xl bg-maroon-950">
+                <div class="rounded-2xl overflow-hidden border-2 border-gold-400/50 shadow-xl bg-navy-950">
                     <iframe 
                         id="googleMapsIframe"
                         class="w-full h-64 sm:h-80 border-0"
@@ -511,49 +544,65 @@
                         <i class="fa-solid fa-diamond-turn-right text-base"></i>
                         <span>Buka Petunjuk Arah di Google Maps</span>
                     </a>
-                    <p class="text-xs text-gold-200/70 mt-2">
+                    <p class="text-xs text-white/70 mt-2">
                         Klik tombol di atas untuk langsung membuka navigasi GPS menuju lokasi acara.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- SUSUNAN ACARA (RUNDOWN) -->
+        <!-- SUSUNAN ACARA (SESUAI KONSEP NATAL KANIBARARUKO) -->
         <section class="luxury-card rounded-3xl p-6 sm:p-10 reveal">
             <div class="text-center mb-8">
-                <p class="font-script text-3xl sm:text-4xl text-gold-300">Rangkaian Acara</p>
+                <p class="font-script text-3xl sm:text-4xl text-gold-300">Rangkaian Konsep Acara</p>
                 <h2 class="font-cinzel text-xl sm:text-2xl font-bold text-gold-foil tracking-wider uppercase mt-1">
                     Susunan Perayaan Natal
                 </h2>
+                <p class="text-xs text-gold-300/85 mt-1.5 tracking-wide">
+                    “Kanibararuko: Satu Kasih, Menyinari Sesama”
+                </p>
             </div>
-            <div class="max-w-xl mx-auto relative border-l-2 border-gold-400/40 ml-4 sm:ml-auto space-y-6 pl-6">
-                <!-- Item 1 -->
+            <div class="max-w-xl mx-auto relative border-l-2 border-gold-400/45 ml-4 sm:ml-auto space-y-7 pl-6">
+                <!-- Sesi I -->
                 <div class="relative">
-                    <span class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-gold-400 border-4 border-maroon-950"></span>
-                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">17.00 WIT</span>
-                    <h3 class="font-playfair text-lg font-bold text-gold-100">Registrasi & Penyambutan Keluarga</h3>
-                    <p class="text-sm text-gold-200/80">Penerimaan tamu dan seluruh anggota Ikatan Keluarga Besar Kanibararuko.</p>
+                    <span class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-gold-400 border-4 border-navy-950 shadow-[0_0_10px_#E5B83B]"></span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Sesi I • Pembukaan</span>
+                    <h3 class="font-playfair text-lg font-bold text-white mt-0.5">Pembukaan & Kebersamaan Awal</h3>
+                    <ul class="text-sm text-white/85 space-y-1 mt-1.5 list-disc list-inside">
+                        <li>Sapaan hangat MC dan doa pembuka.</li>
+                        <li>Sambutan singkat perwakilan panitia / tetua Ikatan Keluarga Besar Kanibararuko tentang menjaga satu hati dan satu kasih di tengah keluarga besar.</li>
+                    </ul>
                 </div>
-                <!-- Item 2 -->
+                <!-- Sesi II -->
                 <div class="relative">
-                    <span class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-gold-400 border-4 border-maroon-950"></span>
-                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">17.30 WIT</span>
-                    <h3 class="font-playfair text-lg font-bold text-gold-100">Ibadah Syukur Natal</h3>
-                    <p class="text-sm text-gold-200/80">Pujian penyembahan, penyalaan lilin Natal, dan pemberitaan Firman Tuhan.</p>
+                    <span class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-gold-400 border-4 border-navy-950 shadow-[0_0_10px_#E5B83B]"></span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Sesi II • Ibadah Syukur</span>
+                    <h3 class="font-playfair text-lg font-bold text-white mt-0.5">Ibadah & Prosesi “Satu Kasih, Menyinari Sesama”</h3>
+                    <ul class="text-sm text-white/85 space-y-1.5 mt-1.5 list-disc list-inside">
+                        <li>Nyanyian pujian Natal lintas generasi (anak-anak, remaja, dewasa, hingga orang tua).</li>
+                        <li><strong class="text-gold-300 font-semibold">Prosesi Penyalaan Terang:</strong> Lampu utama diredupkan; satu pelita/lilin utama dinyalakan dan diteruskan kepada perwakilan tiap rumpun/keluarga serta anak-anak sebagai simbol kasih yang dibagikan untuk menerangi sesama.</li>
+                        <li>Renungan / Firman Tuhan tentang kasih yang tulus, saling mengampuni, peduli pada yang lemah/terpinggirkan, dan menjadi berkat di sekitar.</li>
+                    </ul>
                 </div>
-                <!-- Item 3 -->
+                <!-- Sesi III -->
                 <div class="relative">
-                    <span class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-gold-400 border-4 border-maroon-950"></span>
-                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">19.00 WIT</span>
-                    <h3 class="font-playfair text-lg font-bold text-gold-100">Sambutan & Kesan Pesan Keluarga</h3>
-                    <p class="text-sm text-gold-200/80">Sambutan Ketua Panitia dan Sesepuh Ikatan Keluarga Besar Kanibararuko.</p>
+                    <span class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-gold-400 border-4 border-navy-950 shadow-[0_0_10px_#E5B83B]"></span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Sesi III • Persembahan & Doa</span>
+                    <h3 class="font-playfair text-lg font-bold text-white mt-0.5">Ekspresi Keluarga & Doa Bersama</h3>
+                    <ul class="text-sm text-white/85 space-y-1 mt-1.5 list-disc list-inside">
+                        <li>Persembahan pujian lintas generasi (nyanyian anak-anak, vokal grup/paduan suara keluarga, atau puisi bertema kasih dan terang).</li>
+                        <li>Doa syafaat untuk keutuhan keluarga besar Kanibararuko, anggota yang sedang berjuang/sakit/jauh di perantauan, serta kepedulian sosial keluarga.</li>
+                    </ul>
                 </div>
-                <!-- Item 4 -->
+                <!-- Sesi IV -->
                 <div class="relative">
-                    <span class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-gold-400 border-4 border-maroon-950"></span>
-                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">19.30 WIT – Selesai</span>
-                    <h3 class="font-playfair text-lg font-bold text-gold-100">Jamuan Kasih & Ramah Tamah</h3>
-                    <p class="text-sm text-gold-200/80">Santap malam bersama, puji-pujian keluarga, tukar kado, dan foto bersama.</p>
+                    <span class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-gold-400 border-4 border-navy-950 shadow-[0_0_10px_#E5B83B]"></span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Sesi IV • Diakonia & Ramah Tamah</span>
+                    <h3 class="font-playfair text-lg font-bold text-white mt-0.5">Kasih Nyata & Ramah Tamah</h3>
+                    <ul class="text-sm text-white/85 space-y-1 mt-1.5 list-disc list-inside">
+                        <li><strong class="text-gold-300 font-semibold">Aksi Kasih / Diakonia Singkat:</strong> Penyerahan bingkisan kasih kepada Lansia serta janda/duda.</li>
+                        <li>Makan bersama, <em>games</em> keakraban, dan tukar kado dalam suasana santai penuh tawa untuk mempererat relasi antar-keluarga.</li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -564,18 +613,17 @@
             <h2 class="font-cinzel text-lg sm:text-2xl font-bold text-gold-foil tracking-wider uppercase mb-6">
                 Ikatan Keluarga Kanibararuko
             </h2>
-
-            <div class="rounded-2xl overflow-hidden border-2 border-gold-400/50 shadow-2xl bg-maroon-950">
+            <div class="rounded-2xl overflow-hidden border-2 border-gold-400/50 shadow-2xl bg-navy-950">
                 <img id="familyPhoto" src="keluarga-kanibararuko.jpg" alt="Foto Bersama Ikatan Keluarga Besar Kanibararuko"
                      onerror="this.style.display='none'; document.getElementById('familyFallbackIcon').classList.remove('hidden');"
                      class="w-full max-h-96 object-cover object-center">
-                <div id="familyFallbackIcon" class="hidden py-14 px-4 text-gold-300/60 flex flex-col items-center justify-center">
+                <div id="familyFallbackIcon" class="hidden py-14 px-4 text-gold-300/70 flex flex-col items-center justify-center">
                     <i class="fa-solid fa-people-group text-5xl mb-3"></i>
                     <span class="text-xs uppercase tracking-wider">Foto Bersama Ikatan Keluarga Besar Kanibararuko</span>
                 </div>
             </div>
-            <p id="familyPhotoCaption" class="font-playfair italic text-xs sm:text-sm text-gold-200/85 mt-4">
-                “Bersatu dalam Kasih Kristus — Ikatan Keluarga Kanibararuko”
+            <p id="familyPhotoCaption" class="font-playfair italic text-xs sm:text-sm text-white/85 mt-4">
+                “Satu Kasih, Menyinari Sesama — Ikatan Keluarga Besar Kanibararuko”
             </p>
         </section>
 
@@ -586,24 +634,24 @@
                 <h2 class="font-cinzel text-xl sm:text-2xl font-bold text-gold-foil tracking-wider uppercase mt-1">
                     RSVP & Ucapan Natal
                 </h2>
-                <p class="text-xs sm:text-sm text-gold-200/80 mt-2">
+                <p class="text-xs sm:text-sm text-white/80 mt-2">
                     Mohon konfirmasi kehadiran Anda serta kirimkan doa & ucapan sukacita Natal bagi keluarga besar.
                 </p>
             </div>
             <!-- Notifikasi Status Pengiriman -->
-            <div id="rsvpAlert" class="hidden mb-6 p-4 rounded-2xl bg-gold-400/20 border border-gold-400 text-gold-100 text-sm text-center"></div>
+            <div id="rsvpAlert" class="hidden mb-6 p-4 rounded-2xl bg-gold-400/20 border border-gold-400 text-white text-sm text-center"></div>
             <!-- Form RSVP -->
             <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="space-y-4 max-w-xl mx-auto">
                 <div>
                     <label for="rsvpName" class="block text-xs uppercase tracking-wider text-gold-300 mb-1.5">Nama Lengkap / Keluarga *</label>
                     <input type="text" id="rsvpName" required placeholder="Contoh: Kel. Bpk. Yohanes Kanibararuko"
-                        class="w-full px-4 py-3 rounded-xl bg-maroon-950/90 border border-gold-400/40 text-gold-100 placeholder-gold-200/40 focus:outline-none focus:border-gold-300">
+                        class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-gold-400/40 text-white placeholder-white/40 focus:outline-none focus:border-gold-300">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="rsvpStatus" class="block text-xs uppercase tracking-wider text-gold-300 mb-1.5">Konfirmasi Kehadiran *</label>
                         <select id="rsvpStatus" required
-                            class="w-full px-4 py-3 rounded-xl bg-maroon-950/90 border border-gold-400/40 text-gold-100 focus:outline-none focus:border-gold-300">
+                            class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-gold-400/40 text-white focus:outline-none focus:border-gold-300">
                             <option value="Hadir">Ya, Saya/Kami Akan Hadir</option>
                             <option value="Berhalangan">Maaf, Berhalangan Hadir</option>
                         </select>
@@ -611,7 +659,7 @@
                     <div>
                         <label for="rsvpGuests" class="block text-xs uppercase tracking-wider text-gold-300 mb-1.5">Jumlah Anggota Hadir</label>
                         <select id="rsvpGuests"
-                            class="w-full px-4 py-3 rounded-xl bg-maroon-950/90 border border-gold-400/40 text-gold-100 focus:outline-none focus:border-gold-300">
+                            class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-gold-400/40 text-white focus:outline-none focus:border-gold-300">
                             <option value="1 Orang">1 Orang</option>
                             <option value="2 Orang">2 Orang</option>
                             <option value="3 Orang">3 Orang</option>
@@ -623,7 +671,7 @@
                 <div>
                     <label for="rsvpMessage" class="block text-xs uppercase tracking-wider text-gold-300 mb-1.5">Ucapan & Doa Natal *</label>
                     <textarea id="rsvpMessage" rows="3" required placeholder="Tuliskan ucapan Selamat Natal dan doa bagi Ikatan Keluarga Besar Kanibararuko..."
-                        class="w-full px-4 py-3 rounded-xl bg-maroon-950/90 border border-gold-400/40 text-gold-100 placeholder-gold-200/40 focus:outline-none focus:border-gold-300"></textarea>
+                        class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-gold-400/40 text-white placeholder-white/40 focus:outline-none focus:border-gold-300"></textarea>
                 </div>
                 <!-- Tombol Aksi Kirim -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -631,7 +679,7 @@
                         <i class="fa-solid fa-paper-plane"></i>
                         <span>Kirim Ucapan</span>
                     </button>
-                    <button type="button" onclick="sendViaWhatsApp()" class="py-3.5 px-5 rounded-xl font-semibold text-xs sm:text-sm uppercase tracking-wider border border-gold-400/60 bg-maroon-950/80 text-gold-200 hover:bg-gold-400/15 transition flex items-center justify-center gap-2 cursor-pointer">
+                    <button type="button" onclick="sendViaWhatsApp()" class="py-3.5 px-5 rounded-xl font-semibold text-xs sm:text-sm uppercase tracking-wider border border-gold-400/60 bg-navy-950/85 text-white hover:bg-gold-400/15 transition flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-brands fa-whatsapp text-lg text-green-400"></i>
                         <span>Kirim via WhatsApp</span>
                     </button>
@@ -653,9 +701,12 @@
         <footer class="text-center pb-8 pt-2 reveal">
             <p class="font-script text-3xl text-gold-300 mb-2">Tuhan Yesus Memberkati</p>
             <p class="font-cinzel text-xs sm:text-sm font-bold tracking-widest text-gold-400 uppercase">
-                Panitia Natal Ikatan Keluarga Besar Kanibararuko
+                Panitia Natal Ikatan Keluarga Kanibararuko
             </p>
-            <p class="text-[11px] text-gold-200/50 mt-4">
+            <p class="text-[11px] text-white/60 mt-1">
+                “Kanibararuko: Satu Kasih, Menyinari Sesama”
+            </p>
+            <p class="text-[11px] text-white/45 mt-4">
                 © 2026 Ikatan Keluarga Kanibararuko • Undangan Digital
             </p>
         </footer>
@@ -672,7 +723,8 @@
          */
         const EVENT_CONFIG = {
             title: "Perayaan Natal Ikatan Keluarga Besar Kanibararuko",
-            christmasTheme: "“Terang itu bercahaya di dalam kegelapan”",
+            christmasTheme: "“Terang Bercahaya di Dalam Kegelapan”",
+            christmasSubTheme: "“Satu Kasih, Menyinari Sesama”",
 
             // Pelayan Firman / Pendeta (Ganti nama & nama file foto sesuai file di GitHub)
             pastorName: "Pdt. Nama Pelayan / Pendeta",
@@ -681,14 +733,14 @@
 
             // Foto Bersama Ikatan Keluarga Besar Kanibararuko
             familyPhotoUrl: "keluarga-kanibararuko.jpg",
-            familyPhotoCaption: "“Bersatu dalam Kasih Kristus — Ikatan Keluarga Besar Kanibararuko”",
+            familyPhotoCaption: "“Satu Kasih, Menyinari Sesama — Ikatan Keluarga Besar Kanibararuko”",
 
             // Format Tanggal ISO untuk Hitung Mundur (YYYY-MM-DDTHH:mm:ss+09:00 untuk WIT)
             dateISO: "2026-12-15T17:00:00+09:00",
             dateDisplay: "Selasa, 15 Desember 2026",
             timeDisplay: "Pukul 17.00 WIT – Selesai",
             
-            // Detail Lokasi & Google Maps (Keluarga I. S. Sangeenafa Kamkey)
+            // Detail Lokasi & Google Maps
             venueName: "Komp. Kamkey (Barak Wonti)",
             venueAddress: "Kamkey, Abepura, Kota Jayapura, Papua",
             googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d996.4151769034619!2d140.67274690396053!3d-2.6158980092312714!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x686cf50021b3a737%3A0x7a109bb2c8fcc39!2sKeluarga%20I.%20S.%20Sangeenafa%20Kamkey!5e0!3m2!1sid!2sid!4v1795634856452!5m2!1sid!2sid",
@@ -712,6 +764,7 @@
         document.addEventListener("DOMContentLoaded", () => {
             // 1. Terapkan konfigurasi ke tampilan HTML
             document.getElementById("christmasThemeText").textContent = EVENT_CONFIG.christmasTheme;
+            document.getElementById("christmasSubThemeText").textContent = EVENT_CONFIG.christmasSubTheme;
             document.getElementById("pastorNameDisplay").textContent = EVENT_CONFIG.pastorName;
             document.getElementById("pastorRoleDisplay").textContent = EVENT_CONFIG.pastorRole;
             document.getElementById("pastorPhoto").src = EVENT_CONFIG.pastorPhotoUrl;
@@ -734,7 +787,7 @@
                 document.getElementById("rsvpName").value = cleanName;
             }
 
-            // 3. Jalankan Hitung Mundur, Efek Salju Emas, dan Muat Buku Tamu
+            // 3. Jalankan Hitung Mundur, Efek Cahaya Emas, dan Muat Buku Tamu
             startCountdown();
             initGoldenSnow();
             renderWishes();
@@ -905,7 +958,7 @@
             const start = new Date(EVENT_CONFIG.dateISO);
             const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
             const formatCalDate = (d) => d.toISOString().replace(/-|:|\.\d+/g, "");
-            const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(EVENT_CONFIG.title)}&dates=${formatCalDate(start)}/${formatCalDate(end)}&details=${encodeURIComponent("Undangan Perayaan Natal Ikatan Keluarga Besar Kanibararuko. Tema: Terang itu bercahaya di dalam kegelapan. Tuhan Yesus Memberkati.")}&location=${encodeURIComponent(EVENT_CONFIG.venueName + ", " + EVENT_CONFIG.venueAddress)}`;
+            const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(EVENT_CONFIG.title)}&dates=${formatCalDate(start)}/${formatCalDate(end)}&details=${encodeURIComponent("Undangan Perayaan Natal Ikatan Keluarga Besar Kanibararuko. Tema: Terang Bercahaya di Dalam Kegelapan | Sub-Tema: Satu Kasih, Menyinari Sesama. Tuhan Yesus Memberkati.")}&location=${encodeURIComponent(EVENT_CONFIG.venueName + ", " + EVENT_CONFIG.venueAddress)}`;
             window.open(url, "_blank", "noopener,noreferrer");
         }
 
@@ -921,7 +974,7 @@
             const listEl = document.getElementById("wishesList");
             const countEl = document.getElementById("wishesCount");
             if (EVENT_CONFIG.googleScriptUrl) {
-                listEl.innerHTML = `<p class="text-xs text-center text-gold-200/60 py-4">Memuat ucapan keluarga...</p>`;
+                listEl.innerHTML = `<p class="text-xs text-center text-white/60 py-4">Memuat ucapan keluarga...</p>`;
                 try {
                     const res = await fetch(EVENT_CONFIG.googleScriptUrl);
                     const data = await res.json();
@@ -939,21 +992,21 @@
             }
             countEl.textContent = `${liveWishesList.length} Ucapan`;
             if (liveWishesList.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-center text-gold-200/60 py-4 italic">Belum ada ucapan. Jadilah yang pertama mengirimkan doa & ucapan Natal!</p>`;
+                listEl.innerHTML = `<p class="text-xs text-center text-white/60 py-4 italic">Belum ada ucapan. Jadilah yang pertama mengirimkan doa & ucapan Natal!</p>`;
                 return;
             }
             listEl.innerHTML = liveWishesList.map(item => `
-                <div class="bg-maroon-950/80 border border-gold-400/25 rounded-2xl p-4">
+                <div class="bg-navy-950/85 border border-gold-400/25 rounded-2xl p-4">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <div>
-                            <h4 class="font-semibold text-sm text-gold-200">${escapeHtml(item.name)}</h4>
-                            <span class="text-[11px] text-gold-300/70">${escapeHtml(item.guests)}</span>
+                            <h4 class="font-semibold text-sm text-gold-300">${escapeHtml(item.name)}</h4>
+                            <span class="text-[11px] text-white/65">${escapeHtml(item.guests)}</span>
                         </div>
                         <span class="text-[11px] px-2.5 py-0.5 rounded-full font-medium ${item.status === 'Hadir' ? 'bg-emerald-900/70 text-emerald-200 border border-emerald-500/40' : 'bg-amber-900/70 text-amber-200 border border-amber-500/40'}">
                             ${escapeHtml(item.status)}
                         </span>
                     </div>
-                    <p class="text-xs sm:text-sm text-gold-100/90 leading-relaxed mt-2">“${escapeHtml(item.message)}”</p>
+                    <p class="text-xs sm:text-sm text-white/90 leading-relaxed mt-2">“${escapeHtml(item.message)}”</p>
                 </div>
             `).join("");
         }
@@ -1028,7 +1081,7 @@
 
         /**
          * =========================================================
-         * EFEK PARTIKEL SALJU & CAHAYA EMAS HALUS (CANVAS)
+         * EFEK PARTIKEL CAHAYA TERANG EMAS & PUTIH (CANVAS)
          * =========================================================
          */
         function initGoldenSnow() {
@@ -1040,21 +1093,24 @@
                 width = canvas.width = window.innerWidth;
                 height = canvas.height = window.innerHeight;
             });
-            const particleCount = Math.min(55, Math.floor(width / 18));
-            const particles = Array.from({ length: particleCount }, () => ({
+            const particleCount = Math.min(60, Math.floor(width / 16));
+            const particles = Array.from({ length: particleCount }, (_, i) => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
                 r: Math.random() * 2.5 + 0.8,
-                speedY: Math.random() * 0.7 + 0.25,
-                speedX: (Math.random() - 0.5) * 0.4,
-                alpha: Math.random() * 0.6 + 0.2
+                speedY: Math.random() * 0.65 + 0.2,
+                speedX: (Math.random() - 0.5) * 0.35,
+                alpha: Math.random() * 0.65 + 0.25,
+                isGold: i % 2 === 0
             }));
             function animate() {
                 ctx.clearRect(0, 0, width, height);
                 particles.forEach(p => {
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(243, 229, 171, ${p.alpha})`;
+                    ctx.fillStyle = p.isGold
+                        ? `rgba(243, 217, 126, ${p.alpha})`
+                        : `rgba(255, 255, 255, ${p.alpha * 0.85})`;
                     ctx.fill();
                     p.y += p.speedY;
                     p.x += p.speedX;
