@@ -295,6 +295,28 @@
     <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
 
     <!-- =========================================================
+         LAYAR PENGALIHAN KE MEDIA SOSIAL (SETELAH MASA BERLAKU HABIS)
+         ========================================================= -->
+    <div id="expiredRedirectScreen" class="hidden fixed inset-0 z-50 bg-navy-950 flex items-center justify-center p-4">
+        <div class="luxury-card max-w-md w-full rounded-3xl p-6 sm:p-8 text-center border border-gold-400/50 shadow-2xl">
+            <div class="w-16 h-16 rounded-full bg-navy-900 border border-gold-400/60 text-gold-300 flex items-center justify-center mx-auto mb-4">
+                <i id="socialRedirectIcon" class="fa-solid fa-share-nodes text-2xl"></i>
+            </div>
+            <h2 class="font-cinzel text-lg sm:text-xl font-bold text-gold-foil uppercase tracking-wider mb-2">
+                Periode Undangan Berakhir
+            </h2>
+            <p id="socialRedirectText" class="text-xs sm:text-sm text-white/85 leading-relaxed mb-5">
+                Waktu perayaan undangan ini telah selesai. Anda sedang diarahkan ke media sosial...
+            </p>
+            <a id="socialDirectLink" href="#" rel="noopener noreferrer"
+               class="btn-gold inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-xs sm:text-sm uppercase tracking-wider">
+                <span id="socialDirectLabel">Buka Media Sosial</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- =========================================================
          1. OVERLAY SAMPUL AMPLOP 3D INTERAKTIF
          ========================================================= -->
     <div id="envelopeOverlay" class="envelope-overlay px-4">
@@ -473,7 +495,7 @@
             </h2>
             <div class="max-w-xs mx-auto bg-navy-950/80 border border-gold-400/40 rounded-2xl p-5 shadow-xl">
                 <div class="w-40 h-44 mx-auto rounded-2xl overflow-hidden border-2 border-gold-400/70 shadow-lg bg-navy-900 mb-4 flex items-center justify-center">
-                    <img id="pastorPhoto" src="pendeta.jpeg" alt="Foto Pelayan Firman"
+                    <img id="pastorPhoto" src="pendeta.jpg" alt="Foto Pelayan Firman"
                          onerror="this.style.display='none'; document.getElementById('pastorFallbackIcon').classList.remove('hidden');"
                          class="w-full h-full object-cover object-top">
                     <div id="pastorFallbackIcon" class="hidden text-gold-300/70 flex flex-col items-center justify-center p-4">
@@ -482,7 +504,7 @@
                     </div>
                 </div>
                 <h3 id="pastorNameDisplay" class="font-playfair text-lg sm:text-xl font-bold text-white leading-snug">
-                    Pdt. Lince Sineri, S.Si.Teol
+                    Pdt. Nama Pelayan / Pendeta
                 </h3>
                 <p id="pastorRoleDisplay" class="text-xs uppercase tracking-widest text-gold-300/85 mt-1.5">
                     Pelayan Firman
@@ -519,8 +541,8 @@
                         <i class="fa-solid fa-location-dot text-xl"></i>
                     </div>
                     <h3 class="font-cinzel text-base font-bold text-gold-300 uppercase tracking-wider mb-2">Lokasi Acara</h3>
-                    <p id="eventVenueName" class="font-playfair text-lg font-semibold text-white">Gedung Gereja Marthen Luther Kamkey Abepura</p>
-                    <p id="eventVenueAddress" class="text-sm text-white/80 mt-1">Jl. Bosnik BTN Kamkey No.45b Blk C1, Awiyo, Kec. Abepura, Kota Jayapura, Papua</p>
+                    <p id="eventVenueName" class="font-playfair text-lg font-semibold text-white">Gereja Marten luther kamkey</p>
+                    <p id="eventVenueAddress" class="text-sm text-white/80 mt-1">Jl. Bosnik BTN Kamkey No.45b Blk C1, Awiyo, Kec. Abepura, Kota Jayapura, Papua 99351</p>
                 </div>
             </div>
 
@@ -582,7 +604,7 @@
                     <h3 class="font-playfair text-lg font-bold text-white mt-0.5">Pembukaan & Kebersamaan Awal</h3>
                     <ul class="text-sm text-white/85 space-y-1 mt-1.5 list-disc list-inside">
                         <li>Sapaan MC & Doa Pembuka</li>
-                        <li>Sambutan Ketua Badan Pengurus Ikatan Keluarga Kanibararuko</li>
+                        <li>Sambutan Panitia / Tetua Keluarga Besar Kanibararuko</li>
                     </ul>
                 </div>
                 <!-- Sesi II -->
@@ -592,9 +614,40 @@
                     <h3 class="font-playfair text-lg font-bold text-white mt-0.5">Ibadah & Prosesi “Satu Kasih, Menyinari Sesama”</h3>
                     <ul class="text-sm text-white/85 space-y-1 mt-1.5 list-disc list-inside">
                         <li>Puji-Pujian Natal Lintas Generasi</li>
-                        <li>Prosesi Penyalaan Lilin</li>
+                        <li>Prosesi Penyalaan Terang (Lilin/Pelita Utama & Keluarga)</li>
                         <li>Renungan / Firman Tuhan</li>
-                    </ul>                    
+                    </ul>
+
+                    <!-- Dropdown Liturgi Sesi II -->
+                    <div id="liturgiDropdown" class="liturgi-item mt-3 rounded-2xl bg-navy-950/85 border border-gold-400/40 overflow-hidden">
+                        <button type="button" onclick="toggleLiturgi()" aria-expanded="false" aria-controls="liturgiPanel"
+                            class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-gold-400/10 transition cursor-pointer">
+                            <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-gold-300">
+                                <i class="fa-solid fa-book-open text-gold-400"></i>
+                                <span>Liturgi</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/70">
+                                <span id="liturgiToggleLabel">Buka</span>
+                                <i class="fa-solid fa-chevron-down text-gold-300 liturgi-chevron"></i>
+                            </span>
+                        </button>
+                        <div id="liturgiPanel" class="liturgi-content">
+                            <div class="liturgi-inner">
+                                <div class="px-4 pb-4 pt-2 border-t border-gold-400/20 space-y-3 text-xs sm:text-sm text-white/90 leading-relaxed">
+                                    <div>
+                                        <p class="font-semibold text-gold-300 text-xs uppercase tracking-wider mb-1">Panggilan Beribadah</p>
+                                        <p><strong class="text-gold-200">Liturgos:</strong> Di tengah malam dan berbagai pergumulan, terang Kristus hadir menembus kegelapan. Mari arahkan hati untuk beribadah dalam satu kasih.</p>
+                                        <p class="mt-1"><strong class="text-white">Jemaat:</strong> Kami datang membawa syukur, menyatukan hati sebagai keluarga besar Kanibararuko.</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gold-300 text-xs uppercase tracking-wider mb-1">Penyalaan Terang</p>
+                                        <p><strong class="text-gold-200">Liturgos:</strong> Dari satu terang yang dinyalakan, kasih itu diteruskan kepada keluarga dan sesama agar tidak padam.</p>
+                                        <p class="mt-1"><strong class="text-white">Bersama:</strong> Biarlah terang kasih Kristus menyinari rumah kami dan menjadi berkat bagi sesama.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <!-- Sesi III -->
                 <div class="relative">
@@ -602,8 +655,8 @@
                     <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Sesi III</span>
                     <h3 class="font-playfair text-lg font-bold text-white mt-0.5">Ekspresi Keluarga & Doa Bersama</h3>
                     <ul class="text-sm text-white/85 space-y-1 mt-1.5 list-disc list-inside">
-                        <li>Persembahan Pujian: Solo, VG, PS</li>
-                        <li>Doa Syafaat</li>
+                        <li>Persembahan Pujian / Puisi Keluarga</li>
+                        <li>Doa Syafaat Keluarga Besar & Kepedulian Sosial</li>
                     </ul>
                 </div>
                 <!-- Sesi IV -->
@@ -621,10 +674,9 @@
 
         <!-- FOTO BERSAMA IKATAN KELUARGA KANIBARARUKO -->
         <section class="luxury-card rounded-3xl p-6 sm:p-10 text-center reveal">
-            <p class="font-script text-3xl sm:text-4xl text-gold-300 mb-1">Ikatan Keluarga Kanibararuko</p>
-            <p class="font-script text-3xl sm:text-4xl text-gold-300 mb-1">Mengucapkan</p>            
+            <p class="font-script text-3xl sm:text-4xl text-gold-300 mb-1">Potret Kebersamaan</p>
             <h2 class="font-cinzel text-lg sm:text-2xl font-bold text-gold-foil tracking-wider uppercase mb-6">
-                Selamat Natal 25 Desember 2026 & Tahun Baru 2027
+                Ikatan Keluarga Kanibararuko
             </h2>
             <div class="rounded-2xl overflow-hidden border-2 border-gold-400/50 shadow-2xl bg-navy-950">
                 <img id="familyPhoto" src="keluarga-kanibararuko.jpg" alt="Foto Bersama Ikatan Keluarga Besar Kanibararuko"
@@ -636,7 +688,7 @@
                 </div>
             </div>
             <p id="familyPhotoCaption" class="font-playfair italic text-xs sm:text-sm text-white/85 mt-4">
-                “Satu Kasih, Menyinari Sesama — Ikatan Keluarga Kanibararuko”
+                “Satu Kasih, Menyinari Sesama — Ikatan Keluarga Besar Kanibararuko”
             </p>
         </section>
 
@@ -726,7 +778,7 @@
     </main>
 
     <!-- =========================================================
-         JAVASCRIPT: KONFIGURASI, MUSIK NATAL, PETA & INTERAKSI
+         JAVASCRIPT: KONFIGURASI, REDIRECT MEDSOS, MUSIK & RSVP
          ========================================================= -->
     <script>
         /**
@@ -735,14 +787,34 @@
          * =========================================================
          */
         const EVENT_CONFIG = {
+            // Identitas acara (ganti setiap membuat undangan acara baru)
+            eventId: "natal-kanibararuko-2026-12-15",
+
+            // Batas waktu aktif undangan; lewat waktu ini langsung diarahkan ke media sosial
+            validUntilISO: "2026-12-15T23:59:59+09:00",
+
+            // Platform tujuan setelah lewat tanggal acara: "facebook" | "instagram" | "threads" | "tiktok"
+            socialRedirectTarget: "tiktok",
+
+            // Tautan akun media sosial milik Anda
+            socialLinks: {
+                facebook: "https://www.facebook.com/",
+                instagram: "https://www.instagram.com/",
+                threads: "https://www.threads.net/",
+                tiktok: "https://www.tiktok.com/@williamsedison1"
+            },
+
+            // Jeda sebelum redirect (0 = langsung pindah otomatis)
+            redirectDelayMs: 0,
+
             title: "Perayaan Natal Ikatan Keluarga Besar Kanibararuko",
             christmasTheme: "“Terang Bercahaya di Dalam Kegelapan”",
             christmasSubTheme: "“Satu Kasih, Menyinari Sesama”",
 
             // Pelayan Firman / Pendeta (Ganti nama & nama file foto sesuai file di GitHub)
-            pastorName: "Pdt. Lince Sineri, S.Si.Teol",
+            pastorName: "Pdt. Nama Pelayan / Pendeta",
             pastorRole: "Pelayan Firman",
-            pastorPhotoUrl: "pendeta.jpeg",
+            pastorPhotoUrl: "pendeta.jpg",
 
             // Foto Bersama Ikatan Keluarga Besar Kanibararuko
             familyPhotoUrl: "keluarga-kanibararuko.jpg",
@@ -753,9 +825,9 @@
             dateDisplay: "Selasa, 15 Desember 2026",
             timeDisplay: "Pukul 17.00 WIT – Selesai",
             
-            // Detail Lokasi & Google Maps (Plot & Titik Koordinat Terbaru)
-            venueName: "Gedung Gereja Marthen Luther Kamkey Abepura",
-            venueAddress: "Jl. Bosnik BTN Kamkey No.45b Blk C1, Awiyo, Kec. Abepura, Kota Jayapura, Papua",
+            // Detail Lokasi & Google Maps (Gereja Marten luther kamkey)
+            venueName: "Gereja Marten luther kamkey",
+            venueAddress: "Jl. Bosnik BTN Kamkey No.45b Blk C1, Awiyo, Kec. Abepura, Kota Jayapura, Papua 99351",
             googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d974.6531698562214!2d140.6749276052989!3d-2.615934302417336!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x686cf57f4239c10f%3A0xb9d3d85d126e6313!2sGereja%20Marten%20luther%20kamkey!5e0!3m2!1sid!2sid!4v1797253510597!5m2!1sid!2sid",
             googleMapsDirectLink: "https://www.google.com/maps/place/Gereja+Marten+luther+kamkey/@-2.6159343,140.6749276,19.03z/data=!4m6!3m5!1s0x686cf57f4239c10f:0xb9d3d85d126e6313!8m2!3d-2.6159343!4d140.6749276!16s%2Fg%2F11w_0z5k8q?entry=ttu",
 
@@ -769,12 +841,78 @@
             customAudioMp3Url: "natal-di-hatiku.mp3"
         };
 
+        let isInvitationExpired = false;
+
+        function isEventExpired() {
+            if (!EVENT_CONFIG.validUntilISO) return false;
+            const expiryTime = new Date(EVENT_CONFIG.validUntilISO).getTime();
+            return !Number.isNaN(expiryTime) && Date.now() > expiryTime;
+        }
+
+        function getSocialRedirectMeta() {
+            const targetKey = String(EVENT_CONFIG.socialRedirectTarget || "tiktok").trim().toLowerCase();
+            const links = EVENT_CONFIG.socialLinks || {};
+
+            if (targetKey === "facebook") {
+                return {
+                    url: (links.facebook || "").trim(),
+                    label: "Buka Facebook",
+                    text: "Waktu perayaan undangan ini telah selesai. Anda sedang diarahkan ke halaman Facebook...",
+                    iconClass: "fa-brands fa-facebook-f"
+                };
+            }
+            if (targetKey === "instagram") {
+                return {
+                    url: (links.instagram || "").trim(),
+                    label: "Buka Instagram",
+                    text: "Waktu perayaan undangan ini telah selesai. Anda sedang diarahkan ke halaman Instagram...",
+                    iconClass: "fa-brands fa-instagram"
+                };
+            }
+            if (targetKey === "threads") {
+                return {
+                    url: (links.threads || "").trim(),
+                    label: "Buka Threads",
+                    text: "Waktu perayaan undangan ini telah selesai. Anda sedang diarahkan ke halaman Threads...",
+                    iconClass: "fa-brands fa-threads"
+                };
+            }
+            return {
+                url: (links.tiktok || "").trim(),
+                label: "Buka TikTok",
+                text: "Waktu perayaan undangan ini telah selesai. Anda sedang diarahkan ke halaman TikTok @williamsedison1...",
+                iconClass: "fa-brands fa-tiktok"
+            };
+        }
+
+        function redirectToSocialMedia() {
+            isInvitationExpired = true;
+            document.getElementById("envelopeOverlay").classList.add("opened");
+            document.getElementById("mainContent").classList.add("hidden");
+            document.getElementById("musicToggleBtn").classList.add("opacity-0", "pointer-events-none");
+
+            const meta = getSocialRedirectMeta();
+            if (!meta.url) return;
+
+            document.getElementById("socialRedirectIcon").className = `${meta.iconClass} text-2xl`;
+            document.getElementById("socialRedirectText").textContent = meta.text;
+            document.getElementById("socialDirectLabel").textContent = meta.label;
+            document.getElementById("socialDirectLink").href = meta.url;
+            document.getElementById("expiredRedirectScreen").classList.remove("hidden");
+
+            const delay = Math.max(0, Number(EVENT_CONFIG.redirectDelayMs) || 0);
+            setTimeout(() => {
+                window.location.replace(meta.url);
+            }, delay);
+        }
+
         /**
          * =========================================================
          * BUKA / TUTUP DROPDOWN LITURGI PADA SESI II
          * =========================================================
          */
         function toggleLiturgi() {
+            if (isInvitationExpired) return;
             const container = document.getElementById("liturgiDropdown");
             const btn = container.querySelector("button");
             const label = document.getElementById("liturgiToggleLabel");
@@ -789,6 +927,11 @@
          * =========================================================
          */
         document.addEventListener("DOMContentLoaded", () => {
+            if (isEventExpired()) {
+                redirectToSocialMedia();
+                return;
+            }
+
             // 1. Terapkan konfigurasi ke tampilan HTML
             document.getElementById("christmasThemeText").textContent = EVENT_CONFIG.christmasTheme;
             document.getElementById("christmasSubThemeText").textContent = EVENT_CONFIG.christmasSubTheme;
@@ -828,7 +971,11 @@
          */
         let isOpened = false;
         function openInvitation() {
-            if (isOpened) return;
+            if (isEventExpired()) {
+                redirectToSocialMedia();
+                return;
+            }
+            if (isOpened || isInvitationExpired) return;
             isOpened = true;
             const wrapper = document.getElementById("envelopeWrapper");
             const overlay = document.getElementById("envelopeOverlay");
@@ -872,7 +1019,7 @@
         }
 
         function startMusic() {
-            if (isPlaying) return;
+            if (isPlaying || isInvitationExpired) return;
             isPlaying = true;
             updateMusicButtonUI();
 
@@ -895,6 +1042,7 @@
         }
 
         function toggleMusic() {
+            if (isInvitationExpired) return;
             if (isPlaying) {
                 isPlaying = false;
                 if (customAudio && usingCustomAudio) {
@@ -981,6 +1129,10 @@
         function startCountdown() {
             const targetDate = new Date(EVENT_CONFIG.dateISO).getTime();
             function updateTimer() {
+                if (isEventExpired()) {
+                    redirectToSocialMedia();
+                    return;
+                }
                 const now = new Date().getTime();
                 const distance = targetDate - now;
                 if (distance <= 0) {
@@ -1009,6 +1161,7 @@
          * =========================================================
          */
         function addToGoogleCalendar() {
+            if (isInvitationExpired) return;
             const start = new Date(EVENT_CONFIG.dateISO);
             const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
             const formatCalDate = (d) => d.toISOString().replace(/-|:|\.\d+/g, "");
@@ -1021,10 +1174,11 @@
          * RSVP & BUKU TAMU KELUARGA (TERHUBUNG KE GOOGLE SHEETS)
          * =========================================================
          */
-        const STORAGE_KEY = "kanibararuko_natal_wishes_2026";
+        const STORAGE_KEY = `kanibararuko_natal_wishes_${EVENT_CONFIG.eventId}`;
         let liveWishesList = [];
 
         async function renderWishes() {
+            if (isInvitationExpired) return;
             const listEl = document.getElementById("wishesList");
             const countEl = document.getElementById("wishesCount");
             if (EVENT_CONFIG.googleScriptUrl) {
@@ -1074,6 +1228,7 @@
 
         async function handleRsvpSubmit(e) {
             e.preventDefault();
+            if (isInvitationExpired) return;
             const submitBtn = document.getElementById("submitDirectBtn");
             const name = document.getElementById("rsvpName").value.trim();
             const status = document.getElementById("rsvpStatus").value;
@@ -1083,7 +1238,7 @@
 
             submitBtn.disabled = true;
             submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Mengirim...</span>`;
-            const newWish = { name, status, guests, message, time: "Baru saja" };
+            const newWish = { eventId: EVENT_CONFIG.eventId, name, status, guests, message, time: "Baru saja" };
 
             if (EVENT_CONFIG.googleScriptUrl) {
                 try {
@@ -1112,6 +1267,7 @@
         }
 
         function sendViaWhatsApp() {
+            if (isInvitationExpired) return;
             const name = document.getElementById("rsvpName").value.trim() || "Anggota Keluarga";
             const status = document.getElementById("rsvpStatus").value;
             const guests = document.getElementById("rsvpGuests").value;
