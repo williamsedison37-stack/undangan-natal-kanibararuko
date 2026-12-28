@@ -7,6 +7,8 @@
     <meta name="description" content="Undangan Perayaan Natal Ikatan Keluarga Besar Kanibararuko">
     <meta property="og:title" content="Undangan Natal - IKB Kanibararuko">
     <meta property="og:description" content="Satu Kasih, Menyinari Sesama">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://kanibararuko-dev.github.io/undangan-natal-kanibararuko/keluarga-kanibararuko.jpg">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -286,6 +288,17 @@
         .liturgi-item.open .liturgi-chevron {
             transform: rotate(180deg);
         }
+        body.terkunci { overflow: hidden; }
+        .envelope-overlay { justify-content: flex-start; overflow-y: auto; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .envelope-overlay > :first-child { margin-top: auto; }
+        .envelope-overlay > :last-child { margin-bottom: auto; flex-shrink: 0; }
+        .envelope-overlay > * { flex-shrink: 0; }
+        button:focus-visible, a:focus-visible { outline: 3px solid #FFF7D6; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+            .reveal { opacity: 1; transform: none; }
+            #snowCanvas { display: none; }
+        }
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #060B19; }
@@ -293,7 +306,7 @@
         ::-webkit-scrollbar-thumb:hover { background: #E5B83B; }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-gold-400 selection:text-navy-950">
+<body class="terkunci font-sans antialiased selection:bg-gold-400 selection:text-navy-950">
     <!-- Canvas Cahaya & Partikel Emas Halus di Latar Belakang -->
     <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
 
@@ -375,7 +388,7 @@
     <!-- =========================================================
          TOMBOL KONTROL MUSIK MENGAMBANG (FLOATING)
          ========================================================= -->
-    <button id="musicToggleBtn" onclick="toggleMusic()" title="Putar / Hentikan Musik Natal"
+    <button id="musicToggleBtn" onclick="toggleMusic()" title="Putar / Hentikan Musik Natal" aria-label="Putar atau hentikan musik"
         class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full btn-gold flex items-center justify-center shadow-2xl border-2 border-navy-900 opacity-0 pointer-events-none transition-opacity duration-500">
         <i id="musicIcon" class="fa-solid fa-compact-disc text-xl spin-music"></i>
     </button>
@@ -715,7 +728,7 @@
             <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="space-y-4 max-w-xl mx-auto">
                 <div>
                     <label for="rsvpName" class="block text-xs uppercase tracking-wider text-gold-300 mb-1.5">Nama Lengkap / Keluarga *</label>
-                    <input type="text" id="rsvpName" required placeholder="Contoh: Kel. Bpk. Yohanes Kanibararuko"
+                    <input type="text" id="rsvpName" required maxlength="80" placeholder="Contoh: Kel. Bpk. Yohanes Kanibararuko"
                         class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-gold-400/40 text-white placeholder-white/40 focus:outline-none focus:border-gold-300">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -741,7 +754,7 @@
                 </div>
                 <div>
                     <label for="rsvpMessage" class="block text-xs uppercase tracking-wider text-gold-300 mb-1.5">Ucapan & Doa Natal *</label>
-                    <textarea id="rsvpMessage" rows="3" required placeholder="Tuliskan ucapan Selamat Natal dan doa bagi Ikatan Keluarga Besar Kanibararuko..."
+                    <textarea id="rsvpMessage" rows="3" required maxlength="500" placeholder="Tuliskan ucapan Selamat Natal dan doa bagi Ikatan Keluarga Besar Kanibararuko..."
                         class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-gold-400/40 text-white placeholder-white/40 focus:outline-none focus:border-gold-300"></textarea>
                 </div>
                 <!-- Tombol Aksi Kirim -->
@@ -818,7 +831,10 @@
             },
 
             // Jeda sebelum redirect (0 = langsung pindah otomatis)
-            redirectDelayMs: 0,
+            redirectDelayMs: 4000,
+
+            // GANTI 0: nama keluarga (otomatis mengganti "Kanibararuko" di seluruh halaman)
+            namaKeluarga: "Kanibararuko",
 
             // GANTI 4: judul acara (dipakai di tab, kalender, WhatsApp)
             title: "Perayaan Natal Ikatan Keluarga Besar Kanibararuko",
@@ -966,7 +982,13 @@
         }
 
         function redirectToSocialMedia() {
+            if (isInvitationExpired) return;
             isInvitationExpired = true;
+            document.body.classList.remove("terkunci");
+            if (customAudio) customAudio.pause();
+            if (musicLoopTimer) clearTimeout(musicLoopTimer);
+            if (audioCtx) { audioCtx.close(); audioCtx = null; }
+            isPlaying = false;
             document.getElementById("envelopeOverlay").classList.add("opened");
             document.getElementById("mainContent").classList.add("hidden");
             document.getElementById("musicToggleBtn").classList.add("opacity-0", "pointer-events-none");
@@ -1044,6 +1066,19 @@
 
             terapkanAcara();
 
+            // Bagian pendeta disembunyikan selama nama masih contoh atau kosong
+            const pendeta = (EVENT_CONFIG.pastorName || "").trim();
+            if (!pendeta || pendeta.includes("Nama Pelayan")) {
+                document.getElementById("pastorNameDisplay").closest("section").classList.add("hidden");
+            }
+            // Jumlah anggota tidak perlu diisi bila berhalangan
+            const statusEl = document.getElementById("rsvpStatus");
+            statusEl.addEventListener("change", () => {
+                const el = document.getElementById("rsvpGuests");
+                el.disabled = statusEl.value !== "Hadir";
+                el.classList.toggle("opacity-40", el.disabled);
+            });
+
             // 2. Ambil nama tamu dari URL parameter ?to=...
             const urlParams = new URLSearchParams(window.location.search);
             const guestName = urlParams.get("to");
@@ -1078,6 +1113,7 @@
             const musicBtn = document.getElementById("musicToggleBtn");
             // Buka tutup amplop & keluarkan kartu
             wrapper.classList.add("is-open");
+            document.body.classList.remove("terkunci");
             // Mulai musik Natal
             startMusic();
             // Hilangkan layar amplop setelah animasi selesai
@@ -1164,6 +1200,13 @@
             updateMusicButtonUI();
         }
 
+        // Musik berhenti saat tamu pindah aplikasi, lalu lanjut saat kembali
+        let dijedaOtomatis = false;
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden && isPlaying) { toggleMusic(); dijedaOtomatis = true; }
+            else if (!document.hidden && dijedaOtomatis) { dijedaOtomatis = false; if (!isPlaying) toggleMusic(); }
+        });
+
         function updateMusicButtonUI() {
             const icon = document.getElementById("musicIcon");
             if (isPlaying) {
@@ -1232,6 +1275,7 @@
                 const now = new Date().getTime();
                 const distance = targetDate - now;
                 if (distance <= 0) {
+                    document.getElementById("cd-days").closest(".grid").previousElementSibling.textContent = "Hari sukacita telah tiba";
                     document.getElementById("cd-days").textContent = "00";
                     document.getElementById("cd-hours").textContent = "00";
                     document.getElementById("cd-minutes").textContent = "00";
@@ -1360,14 +1404,14 @@
                 }
             } else {
                 liveWishesList.unshift(newWish);
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(liveWishesList));
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(liveWishesList)); } catch {}
                 renderWishes();
             }
 
             document.getElementById("rsvpMessage").value = "";
             submitBtn.disabled = false;
             submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>Kirim Ucapan</span>`;
-            showRsvpFeedback("Terima kasih! Konfirmasi kehadiran dan ucapan Natal Anda telah tercatat.");
+            showRsvpFeedback("Terima kasih! Konfirmasi kehadiran dan ucapan Natal Anda sudah dikirim.");
         }
 
         function sendViaWhatsApp() {
