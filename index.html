@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Undangan Natal - Ikatan Keluarga Besar Kanibararuko</title>
+    <meta name="description" content="Undangan Perayaan Natal Ikatan Keluarga Besar Kanibararuko">
+    <meta property="og:title" content="Undangan Natal - IKB Kanibararuko">
+    <meta property="og:description" content="Satu Kasih, Menyinari Sesama">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -843,7 +846,58 @@
 
         let isInvitationExpired = false;
 
+        function terapkanAcara() {
+            const c = EVENT_CONFIG;
+            const nama = c.namaKeluarga || "Kanibararuko";
+            const ganti = t => t.replace(/kanibararuko/gi, m => m === m.toUpperCase() ? nama.toUpperCase() : nama)
+                .replace(/Satu Kasih, Menyinari Sesama/g, () => c.christmasSubTheme.replace(/[“”"]/g, ""));
+            const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            while (w.nextNode()) {
+                const n = w.currentNode;
+                if (n.parentNode.tagName !== "SCRIPT") n.nodeValue = ganti(n.nodeValue);
+            }
+            document.querySelectorAll("[placeholder],[alt]").forEach(el => ["placeholder", "alt"].forEach(a => {
+                if (el.hasAttribute(a)) el.setAttribute(a, ganti(el.getAttribute(a)));
+            }));
+            document.title = c.title;
+            ["pastorPhoto", "familyPhoto"].forEach(id => document.getElementById(id).style.display = "");
+            document.querySelector("#waxSealBtn span").textContent = nama.charAt(0).toUpperCase();
+
+            const dc = [...document.querySelectorAll("span")].find(e => e.textContent.trim() === "Dress Code");
+            const box = dc && dc.parentElement.parentElement;
+            if (box) {
+                box.querySelector("p").textContent = c.dressCode;
+                box.querySelectorAll("span[title]").forEach(e => e.remove());
+                box.classList.toggle("hidden", !c.dressCode);
+            }
+
+            const liturgi = document.getElementById("liturgiDropdown");
+            const list = liturgi.closest(".space-y-6");
+            const panel = document.getElementById("liturgiPanel");
+            list.replaceChildren();
+            const buat = (tag, cls, teks) => {
+                const e = document.createElement(tag);
+                e.className = cls; e.textContent = teks || "";
+                return e;
+            };
+            c.susunan.forEach((sesi, i) => {
+                const d = buat("div", "relative");
+                const ul = buat("ul", "text-sm text-white/85 space-y-1 mt-1.5 list-disc list-inside");
+                sesi.butir.forEach(b => ul.append(buat("li", "", b)));
+                d.append(buat("span", "absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-gold-400 border-4 border-navy-950"),
+                    buat("span", "text-xs font-bold uppercase tracking-wider text-gold-400", `Sesi ${i + 1}`),
+                    buat("h3", "font-playfair text-lg font-bold text-white mt-0.5", sesi.judul), ul);
+                list.append(d);
+            });
+            if (c.liturgi) {
+                const isi = panel.querySelector(".space-y-3");
+                isi.replaceChildren(buat("p", "text-sm text-white/90 whitespace-pre-line p-1", c.liturgi));
+                list.append(liturgi);
+            }
+        }
+
         function isEventExpired() {
+            if (new URLSearchParams(window.location.search).get("preview") === "1") return false;
             if (!EVENT_CONFIG.validUntilISO) return false;
             const expiryTime = new Date(EVENT_CONFIG.validUntilISO).getTime();
             return !Number.isNaN(expiryTime) && Date.now() > expiryTime;
@@ -926,7 +980,21 @@
          * INISIALISASI DATA HALAMAN & PARAMETER URL (?to=Nama+Tamu)
          * =========================================================
          */
-        document.addEventListener("DOMContentLoaded", () => {
+        document.addEventListener("DOMContentLoaded", async () => {
+            // Muat data acara dari acara/<kode>.json bila link memakai ?acara=<kode>
+            const kode = new URLSearchParams(location.search).get("acara");
+            if (kode) {
+                try {
+                    if (!/^[a-z0-9-]+$/.test(kode)) throw new Error("kode");
+                    const res = await fetch(`acara/${kode}.json`, { cache: "no-cache" });
+                    if (!res.ok) throw new Error(res.status);
+                    Object.assign(EVENT_CONFIG, { susunan: [], liturgi: "", dressCode: "" }, await res.json());
+                    STORAGE_KEY = `wishes_${EVENT_CONFIG.eventId}`;
+                } catch (err) {
+                    document.body.innerHTML = '<p style="padding:3rem;text-align:center;color:#fff">Undangan tidak ditemukan atau belum bisa dimuat. Periksa link Anda.</p>';
+                    return;
+                }
+            }
             if (isEventExpired()) {
                 redirectToSocialMedia();
                 return;
@@ -947,6 +1015,8 @@
             document.getElementById("eventVenueAddress").textContent = EVENT_CONFIG.venueAddress;
             document.getElementById("googleMapsIframe").src = EVENT_CONFIG.googleMapsEmbedUrl;
             document.getElementById("googleMapsDirectBtn").href = EVENT_CONFIG.googleMapsDirectLink;
+
+            if (kode) terapkanAcara();
 
             // 2. Ambil nama tamu dari URL parameter ?to=...
             const urlParams = new URLSearchParams(window.location.search);
@@ -1049,7 +1119,7 @@
                     customAudio.pause();
                 }
                 if (musicLoopTimer) clearTimeout(musicLoopTimer);
-                if (audioCtx && audioCtx.state === "running") audioCtx.suspend();
+                if (audioCtx) { audioCtx.close(); audioCtx = null; }
             } else {
                 isPlaying = true;
                 const audioSrc = (EVENT_CONFIG.customAudioMp3Url || "").trim();
@@ -1165,7 +1235,7 @@
             const start = new Date(EVENT_CONFIG.dateISO);
             const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
             const formatCalDate = (d) => d.toISOString().replace(/-|:|\.\d+/g, "");
-            const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(EVENT_CONFIG.title)}&dates=${formatCalDate(start)}/${formatCalDate(end)}&details=${encodeURIComponent("Undangan Perayaan Natal Ikatan Keluarga Besar Kanibararuko. Tema: Terang Bercahaya di Dalam Kegelapan | Sub-Tema: Satu Kasih, Menyinari Sesama. Tuhan Yesus Memberkati.")}&location=${encodeURIComponent(EVENT_CONFIG.venueName + ", " + EVENT_CONFIG.venueAddress)}`;
+            const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(EVENT_CONFIG.title)}&dates=${formatCalDate(start)}/${formatCalDate(end)}&details=${encodeURIComponent(`${EVENT_CONFIG.title}. Tema: ${EVENT_CONFIG.christmasTheme}. Tuhan Yesus Memberkati.`)}&location=${encodeURIComponent(EVENT_CONFIG.venueName + ", " + EVENT_CONFIG.venueAddress)}`;
             window.open(url, "_blank", "noopener,noreferrer");
         }
 
@@ -1174,7 +1244,7 @@
          * RSVP & BUKU TAMU KELUARGA (TERHUBUNG KE GOOGLE SHEETS)
          * =========================================================
          */
-        const STORAGE_KEY = `kanibararuko_natal_wishes_${EVENT_CONFIG.eventId}`;
+        let STORAGE_KEY = `kanibararuko_natal_wishes_${EVENT_CONFIG.eventId}`;
         let liveWishesList = [];
 
         async function renderWishes() {
@@ -1186,9 +1256,13 @@
                 try {
                     const res = await fetch(EVENT_CONFIG.googleScriptUrl);
                     const data = await res.json();
-                    liveWishesList = Array.isArray(data) ? data : [];
+                    liveWishesList = (Array.isArray(data) ? data : []).filter(w => !w.eventId || w.eventId === EVENT_CONFIG.eventId);
                 } catch (err) {
                     console.warn("Gagal mengambil data dari Google Sheets:", err);
+                    if (liveWishesList.length === 0) {
+                        listEl.innerHTML = `<p class="text-xs text-center text-white/60 py-4">Ucapan belum bisa dimuat. Periksa koneksi lalu muat ulang halaman.</p>`;
+                        return;
+                    }
                 }
             } else {
                 try {
@@ -1232,7 +1306,7 @@
             const submitBtn = document.getElementById("submitDirectBtn");
             const name = document.getElementById("rsvpName").value.trim();
             const status = document.getElementById("rsvpStatus").value;
-            const guests = document.getElementById("rsvpGuests").value;
+            const guests = status === "Hadir" ? document.getElementById("rsvpGuests").value : "0 Orang";
             const message = document.getElementById("rsvpMessage").value.trim();
             if (!name || !message) return;
 
@@ -1253,6 +1327,10 @@
                     setTimeout(() => renderWishes(), 1500);
                 } catch (err) {
                     console.warn("Gagal mengirim ke Google Sheets:", err);
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>Kirim Ucapan</span>`;
+                    showRsvpFeedback("Maaf, ucapan belum terkirim. Periksa koneksi lalu coba lagi, atau kirim lewat WhatsApp.");
+                    return;
                 }
             } else {
                 liveWishesList.unshift(newWish);
@@ -1270,10 +1348,10 @@
             if (isInvitationExpired) return;
             const name = document.getElementById("rsvpName").value.trim() || "Anggota Keluarga";
             const status = document.getElementById("rsvpStatus").value;
-            const guests = document.getElementById("rsvpGuests").value;
+            const guests = status === "Hadir" ? document.getElementById("rsvpGuests").value : "0 Orang";
             const message = document.getElementById("rsvpMessage").value.trim() || "Selamat Hari Natal & Tahun Baru!";
             const waText = `*KONFIRMASI KEHADIRAN (RSVP)*\n` +
-                           `*Perayaan Natal Ikatan Keluarga Besar Kanibararuko*\n\n` +
+                           `*${EVENT_CONFIG.title}*\n\n` +
                            `• *Nama:* ${name}\n` +
                            `• *Kehadiran:* ${status}\n` +
                            `• *Jumlah Hadir:* ${guests}\n` +
