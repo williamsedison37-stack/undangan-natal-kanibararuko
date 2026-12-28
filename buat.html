@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Buat Undangan</title>
+<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:auto;padding:1rem;background:#0B152C;color:#fff}label{display:block;margin:.7rem 0;font-size:.9rem}input,select,textarea{display:block;width:100%;box-sizing:border-box;padding:.6rem;margin-top:.25rem;font:inherit}button{padding:.8rem 1rem;background:#E5B83B;border:0;border-radius:.5rem;font-weight:700}a{color:#F3D97E;word-break:break-all}</style></head><body>
+<h1>Buat Undangan Baru</h1><label>Kode acara (huruf kecil, angka, tanda -)<input id="kode" type="text" value="natal-keluarga-2027"></label><label>Nama keluarga<input id="namaKeluarga" type="text" value=""></label><label>Judul acara<input id="title" type="text" value=""></label><label>Tema<input id="christmasTheme" type="text" value=""></label><label>Sub-tema<input id="christmasSubTheme" type="text" value=""></label><label>Tanggal<input id="tanggal" type="date" value=""></label><label>Jam mulai<input id="jam" type="time" value=""></label><label>Zona waktu<select id="zona"><option value="+09:00">WIT</option><option value="+08:00">WITA</option><option value="+07:00">WIB</option></select></label><label>Nama tempat<input id="venueName" type="text" value=""></label><label>Alamat<input id="venueAddress" type="text" value=""></label><label>Nama pelayan firman<input id="pastorName" type="text" value=""></label><label>Peran pelayan<input id="pastorRole" type="text" value="Pelayan Firman"></label><label>WhatsApp panitia (62...)<input id="whatsappNumber" type="text" value=""></label><label>Dress code<input id="dressCode" type="text" value=""></label>
+<label>Susunan acara (satu sesi per baris, format: Judul sesi: butir; butir)<textarea id="susunan" rows="5">Pembukaan: Doa pembuka; Sambutan panitia</textarea></label>
+<label>Liturgi (boleh kosong)<textarea id="liturgi" rows="5"></textarea></label>
+<label>Daftar tamu (satu nama per baris)<textarea id="tamu" rows="5"></textarea></label>
+<button id="go">Unduh data acara &amp; buat link</button><div id="hasil"></div>
+<script>
+const $ = id => document.getElementById(id);
+$("go").onclick = () => {
+  const v = id => $(id).value.trim();
+  const kode = v("kode");
+  const wajib = ["namaKeluarga","title","christmasSubTheme","tanggal","jam","venueName"];
+  if (!/^[a-z0-9-]+$/.test(kode) || wajib.some(k => !v(k))) {
+    $("hasil").textContent = "Lengkapi kode (tanpa spasi/huruf besar), nama keluarga, judul, sub-tema, tanggal, jam, dan tempat.";
+    return;
+  }
+  const d = new Date(v("tanggal") + "T00:00:00");
+  const zona = v("zona"), label = {"+09:00":"WIT","+08:00":"WITA","+07:00":"WIB"}[zona];
+  const q = encodeURIComponent(v("venueName") + ", " + v("venueAddress"));
+  const data = {
+    eventId: kode, namaKeluarga: v("namaKeluarga"), title: v("title"),
+    christmasTheme: v("christmasTheme"), christmasSubTheme: v("christmasSubTheme"),
+    dateISO: `${v("tanggal")}T${v("jam")}:00${zona}`, validUntilISO: `${v("tanggal")}T23:59:59${zona}`,
+    dateDisplay: d.toLocaleDateString("id-ID", {weekday:"long",day:"numeric",month:"long",year:"numeric"}),
+    timeDisplay: `Pukul ${v("jam").replace(":",".")} ${label} – Selesai`,
+    venueName: v("venueName"), venueAddress: v("venueAddress"),
+    googleMapsEmbedUrl: `https://maps.google.com/maps?q=${q}&output=embed`,
+    googleMapsDirectLink: `https://www.google.com/maps/search/?api=1&query=${q}`,
+    pastorName: v("pastorName"), pastorRole: v("pastorRole"), whatsappNumber: v("whatsappNumber").replace(/\D/g,""),
+    dressCode: v("dressCode"), liturgi: v("liturgi"),
+    pastorPhotoUrl: `acara/${kode}-pendeta.jpg`, familyPhotoUrl: `acara/${kode}-keluarga.jpg`,
+    familyPhotoCaption: v("christmasSubTheme") + " — " + v("namaKeluarga"),
+    susunan: v("susunan").split("\n").filter(x => x.trim()).map(x => {
+      const [judul, ...sisa] = x.split(":");
+      return { judul: judul.trim(), butir: sisa.join(":").split(";").map(b => b.trim()).filter(Boolean) };
+    })
+  };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}));
+  a.download = kode + ".json"; a.click();
+  const nama = v("tamu").split("\n").map(x => x.trim()).filter(Boolean);
+  $("hasil").replaceChildren(...(nama.length ? nama : [""]).map(n => {
+    const u = new URL("./", location.href);
+    u.searchParams.set("acara", kode);
+    if (n) u.searchParams.set("to", n);
+    const p = document.createElement("p"), l = document.createElement("a");
+    l.href = l.textContent = u.href;
+    p.append(l); return p;
+  }));
+};
+</script></body></html>
