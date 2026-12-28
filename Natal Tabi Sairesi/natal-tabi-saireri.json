@@ -1,0 +1,32 @@
+{
+  "eventId": "natal-tabi-saireri",
+  "namaKeluarga": "Fernando Sanggenafa",
+  "title": "Natal Ikatan Keluarga Tabi Saireri",
+  "christmasTheme": "Terang di tengah kegelapan",
+  "christmasSubTheme": "Satu kasih menerangi sesama",
+  "dateISO": "2026-12-29T05:00:00+09:00",
+  "validUntilISO": "2026-12-29T23:59:59+09:00",
+  "dateDisplay": "Selasa, 29 Desember 2026",
+  "timeDisplay": "Pukul 05.00 WIT – Selesai",
+  "venueName": "Aula GIDI",
+  "venueAddress": "Jl. Yakop Lapar",
+  "googleMapsEmbedUrl": "https://maps.google.com/maps?q=Aula%20GIDI%2C%20Jl.%20Yakop%20Lapar&output=embed",
+  "googleMapsDirectLink": "https://www.google.com/maps/search/?api=1&query=Aula%20GIDI%2C%20Jl.%20Yakop%20Lapar",
+  "pastorName": "pdt. Lince Sineri, S. Si., Teol",
+  "pastorRole": "Pendeta",
+  "whatsappNumber": "082175496925",
+  "dressCode": "merah, hijau, emas",
+  "liturgi": "",
+  "pastorPhotoUrl": "acara/natal-tabi-saireri-pendeta.jpg",
+  "familyPhotoUrl": "acara/natal-tabi-saireri-keluarga.jpg",
+  "familyPhotoCaption": "Satu kasih menerangi sesama — Fernando Sanggenafa",
+  "susunan": [
+    {
+      "judul": "Pembukaan",
+      "butir": [
+        "Doa pembuka",
+        "Sambutan panitia"
+      ]
+    }
+  ]
+}
