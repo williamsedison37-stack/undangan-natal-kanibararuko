@@ -553,6 +553,7 @@
             <div class="bg-navy-950/80 border border-gold-400/35 rounded-2xl p-5 text-center mb-8">
                 <div class="inline-flex items-center gap-2 text-gold-300 font-cinzel text-sm font-bold uppercase tracking-wider mb-1.5">
                     <i class="fa-solid fa-shirt"></i>
+<!-- GANTI 16: DRESS CODE (tulisan dan warna bulatan di bawah ini) -->
                     <span>Dress Code</span>
                 </div>
                 <p class="font-playfair text-base sm:text-lg font-semibold text-white">
@@ -600,6 +601,7 @@
                 </h2>
             </div>
             <div class="max-w-xl mx-auto relative border-l-2 border-gold-400/45 ml-4 sm:ml-auto space-y-6 pl-6">
+<!-- GANTI 17: SUSUNAN ACARA. Ganti judul (h3) dan butir (li) -->
                 <!-- Sesi I -->
                 <div class="relative">
                     <span class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-gold-400 border-4 border-navy-950 shadow-[0_0_10px_#E5B83B]"></span>
@@ -621,6 +623,7 @@
                         <li>Renungan / Firman Tuhan</li>
                     </ul>
 
+<!-- GANTI 18: LITURGI. Ganti teks di dalam dropdown ini -->
                     <!-- Dropdown Liturgi Sesi II -->
                     <div id="liturgiDropdown" class="liturgi-item mt-3 rounded-2xl bg-navy-950/85 border border-gold-400/40 overflow-hidden">
                         <button type="button" onclick="toggleLiturgi()" aria-expanded="false" aria-controls="liturgiPanel"
@@ -791,12 +794,19 @@
          */
         const EVENT_CONFIG = {
             // Identitas acara (ganti setiap membuat undangan acara baru)
+            // ===== PANDUAN GANTI DATA (cari kata "GANTI") =====
+            // Ganti teks DI ANTARA tanda kutip saja; jangan hapus kutip atau koma.
+            // Bagian ini hanya untuk link TANPA ?acara=. Acara pesanan diisi lewat buat.html.
+            // 
+            // GANTI 1: kode unik acara (beda tiap acara, agar ucapan tidak tercampur)
             eventId: "natal-kanibararuko-2026-12-15",
 
             // Batas waktu aktif undangan; lewat waktu ini langsung diarahkan ke media sosial
+            // GANTI 2: batas aktif undangan (tahun-bulan-tanggal T jam)
             validUntilISO: "2026-12-15T23:59:59+09:00",
 
             // Platform tujuan setelah lewat tanggal acara: "facebook" | "instagram" | "threads" | "tiktok"
+            // GANTI 3: media sosial tujuan setelah undangan berakhir, dan tautannya
             socialRedirectTarget: "tiktok",
 
             // Tautan akun media sosial milik Anda
@@ -810,37 +820,51 @@
             // Jeda sebelum redirect (0 = langsung pindah otomatis)
             redirectDelayMs: 0,
 
+            // GANTI 4: judul acara (dipakai di tab, kalender, WhatsApp)
             title: "Perayaan Natal Ikatan Keluarga Besar Kanibararuko",
+            // GANTI 5: TEMA
             christmasTheme: "“Terang Bercahaya di Dalam Kegelapan”",
+            // GANTI 6: SUB-TEMA
             christmasSubTheme: "“Satu Kasih, Menyinari Sesama”",
 
             // Pelayan Firman / Pendeta (Ganti nama & nama file foto sesuai file di GitHub)
+            // GANTI 7: nama pelayan firman, perannya, dan file foto
             pastorName: "Pdt. Nama Pelayan / Pendeta",
             pastorRole: "Pelayan Firman",
             pastorPhotoUrl: "pendeta.jpg",
 
             // Foto Bersama Ikatan Keluarga Besar Kanibararuko
+            // GANTI 8: file foto keluarga dan keterangannya
             familyPhotoUrl: "keluarga-kanibararuko.jpg",
             familyPhotoCaption: "“Satu Kasih, Menyinari Sesama — Ikatan Keluarga Besar Kanibararuko”",
 
             // Format Tanggal ISO untuk Hitung Mundur (YYYY-MM-DDTHH:mm:ss+09:00 untuk WIT)
+            // GANTI 9: tanggal & jam untuk hitung mundur (+09:00 WIT, +08:00 WITA, +07:00 WIB)
+            // dateDisplay dan timeDisplay = tulisan yang dilihat tamu, ganti juga
             dateISO: "2026-12-15T17:00:00+09:00",
             dateDisplay: "Selasa, 15 Desember 2026",
             timeDisplay: "Pukul 17.00 WIT – Selesai",
             
             // Detail Lokasi & Google Maps (Gereja Marten luther kamkey)
+            // GANTI 10: nama dan alamat tempat
             venueName: "Gereja Marten luther kamkey",
             venueAddress: "Jl. Bosnik BTN Kamkey No.45b Blk C1, Awiyo, Kec. Abepura, Kota Jayapura, Papua 99351",
+            // GANTI 11: PETA. Di Google Maps: cari lokasi > Bagikan > Sematkan peta > Salin HTML,
+            // lalu tempel HANYA alamat di dalam src="..." di bawah ini
             googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d974.6531698562214!2d140.6749276052989!3d-2.615934302417336!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x686cf57f4239c10f%3A0xb9d3d85d126e6313!2sGereja%20Marten%20luther%20kamkey!5e0!3m2!1sid!2sid!4v1797253510597!5m2!1sid!2sid",
+            // GANTI 12: tombol petunjuk arah. Di Google Maps: Bagikan > Salin link
             googleMapsDirectLink: "https://www.google.com/maps/place/Gereja+Marten+luther+kamkey/@-2.6159343,140.6749276,19.03z/data=!4m6!3m5!1s0x686cf57f4239c10f:0xb9d3d85d126e6313!8m2!3d-2.6159343!4d140.6749276!16s%2Fg%2F11w_0z5k8q?entry=ttu",
 
             // Nomor WhatsApp Panitia untuk Konfirmasi RSVP (Gunakan kode negara 62 tanpa tanda +)
+            // GANTI 13: nomor WhatsApp panitia (diawali 62, tanpa +)
             whatsappNumber: "6282175496925",
 
             // URL Web App Google Apps Script untuk sinkronisasi RSVP & Buku Tamu dengan Google Sheets
+            // GANTI 15: link Apps Script (Google Sheets)
             googleScriptUrl: "https://script.google.com/macros/s/AKfycbwlSODhnidaVMf_5DECW2SLMoiW6zMrpYXg-r3SXabwcFHQLtDnIjAIzdn0TtOeJS8_Kw/exec",
 
             // Berkas audio lokal lagu Natal (Jika tidak ditemukan/kosong, sistem memutar melodi cadangan "Silent Night")
+            // GANTI 14: nama file lagu
             customAudioMp3Url: "natal-di-hatiku.mp3"
         };
 
@@ -862,6 +886,8 @@
             document.title = c.title;
             ["pastorPhoto", "familyPhoto"].forEach(id => document.getElementById(id).style.display = "");
             document.querySelector("#waxSealBtn span").textContent = nama.charAt(0).toUpperCase();
+
+            if (!c.susunan) return; // link tanpa ?acara= memakai susunan di HTML
 
             const dc = [...document.querySelectorAll("span")].find(e => e.textContent.trim() === "Dress Code");
             const box = dc && dc.parentElement.parentElement;
@@ -1016,7 +1042,7 @@
             document.getElementById("googleMapsIframe").src = EVENT_CONFIG.googleMapsEmbedUrl;
             document.getElementById("googleMapsDirectBtn").href = EVENT_CONFIG.googleMapsDirectLink;
 
-            if (kode) terapkanAcara();
+            terapkanAcara();
 
             // 2. Ambil nama tamu dari URL parameter ?to=...
             const urlParams = new URLSearchParams(window.location.search);
